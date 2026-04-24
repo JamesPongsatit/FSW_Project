@@ -89,7 +89,7 @@
       </ul>
     </li>
 
-    <li class='menu-item@(currentPage.StartsWith("/SelfCertificate") ? " active open" : "")'>
+    <li class='menu-item@(currentPage.StartsWith("/SelfCertificate") ? " " : "")'>
       <a href="javascript:void(0);" class="menu-link menu-toggle">
         <i class="menu-icon icon-base ri ri-file-list-2-line"></i>
         <div data-i18n="ขอหนังสือรับรองตนเอง">ขอหนังสือรับรองตนเอง</div>
@@ -100,11 +100,137 @@
             <div data-i18n="เขียนคำขอ">เขียนคำขอ</div>
           </a>
         </li>
+        <li class='menu-item@(currentPage == "/SelfCertificate/DraftRequest" ? " active" : "")'>
+          <a asp-controller="SelfCertificate" asp-action="DraftRequest" class="menu-link">
+            <div data-i18n="ร่างคำขอ">ร่างคำขอ</div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage == "/SelfCertificate/Index" ? " active" : "")'>
+          <a asp-controller="SelfCertificate" asp-action="Index" class="menu-link">
+            <div data-i18n="ติดตามสถานะคำขอ">ติดตามสถานะคำขอ</div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage == "/SelfCertificate/Index" ? " active" : "")'>
+          <a asp-controller="SelfCertificate" asp-action="Index" class="menu-link">
+            <div data-i18n="หนังสือรับรองตนเอง">หนังสือรับรองตนเอง</div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage == "/SelfCertificate/Index" ? " active" : "")'>
+          <a asp-controller="SelfCertificate" asp-action="Index" class="menu-link">
+            <div data-i18n="ขอเปลี่ยนแปลงหนังสือรับรองฯ">ขอเปลี่ยนแปลงหนังสือรับรองฯ</div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage == "/SelfCertificate/Index" ? " active" : "")'>
+          <a asp-controller="SelfCertificate" asp-action="Index" class="menu-link">
+            <div data-i18n="ขออนุมัติการคืนน้ำหนักสินค้าส่งคืน">ขออนุมัติการคืนน้ำหนักสินค้าส่งคืน</div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage == "/SelfCertificate/Index" ? " active" : "")'>
+          <a asp-controller="SelfCertificate" asp-action="Index" class="menu-link">
+            <div data-i18n="ขอคืนน้ำหนักหนังสือรับรองฯ">ขอคืนน้ำหนักหนังสือรับรองฯ</div>
+          </a>
+        </li>
+      </ul>
+    </li>
+
+    <li class="menu-header">
+      <span class="menu-header-text" data-i18n="เจ้าหน้าที่">เจ้าหน้าที่</span>
+    </li>
+
+    <li class='menu-item@(currentPage.StartsWith("/SelfCertificate") ? " " : "")'>
+      <a href="javascript:void(0);" class="menu-link menu-toggle">
+        <i class="menu-icon icon-base ri ri-file-list-2-line"></i>
+        <div data-i18n="ขอหนังสือรับรองตนเอง">ขอหนังสือรับรองตนเอง</div>
+      </a>
+      <ul class="menu-sub">
+        <li class='menu-item@(currentPage == "/SelfCertificate/Index" ? " active" : "")'>
+          <a asp-controller="SelfCertificate" asp-action="Index" class="menu-link">
+            <div data-i18n="เขียนคำขอ">เขียนคำขอ</div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage == "/SelfCertificate/DraftRequest" ? " active" : "")'>
+          <a asp-controller="SelfCertificate" asp-action="DraftRequest" class="menu-link">
+            <div data-i18n="ร่างคำขอ">ร่างคำขอ</div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage == "/SelfCertificate/Index" ? " active" : "")'>
+          <a asp-controller="SelfCertificate" asp-action="Index" class="menu-link">
+            <div data-i18n="ติดตามสถานะคำขอ">ติดตามสถานะคำขอ</div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage == "/SelfCertificate/Index" ? " active" : "")'>
+          <a asp-controller="SelfCertificate" asp-action="Index" class="menu-link">
+            <div data-i18n="หนังสือรับรองตนเอง">หนังสือรับรองตนเอง</div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage == "/SelfCertificate/Index" ? " active" : "")'>
+          <a asp-controller="SelfCertificate" asp-action="Index" class="menu-link">
+            <div data-i18n="ขอเปลี่ยนแปลงหนังสือรับรองฯ">ขอเปลี่ยนแปลงหนังสือรับรองฯ</div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage == "/SelfCertificate/Index" ? " active" : "")'>
+          <a asp-controller="SelfCertificate" asp-action="Index" class="menu-link">
+            <div data-i18n="ขออนุมัติการคืนน้ำหนักสินค้าส่งคืน">ขออนุมัติการคืนน้ำหนักสินค้าส่งคืน</div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage == "/SelfCertificate/Index" ? " active" : "")'>
+          <a asp-controller="SelfCertificate" asp-action="Index" class="menu-link">
+            <div data-i18n="ขอคืนน้ำหนักหนังสือรับรองฯ">ขอคืนน้ำหนักหนังสือรับรองฯ</div>
+          </a>
+        </li>
+      </ul>
+    </li>
+
+    <li class="menu-header">
+      <span class="menu-header-text" data-i18n="ผู้ดูแลระบบ">ผู้ดูแลระบบ</span>
+    </li>
+
+    <li class='menu-item@(currentPage.StartsWith("/SelfCertificate") ? " active open" : "")'>
+      <a href="javascript:void(0);" class="menu-link menu-toggle">
+        <i class="menu-icon icon-base ri ri-file-list-2-line"></i>
+        <div data-i18n="ขอหนังสือรับรองตนเอง">ขอหนังสือรับรองตนเอง</div>
+      </a>
+      <ul class="menu-sub">
+        <li class='menu-item@(currentPage == "/SelfCertificate/Index" ? " active" : "")'>
+          <a asp-controller="SelfCertificate" asp-action="Index" class="menu-link">
+            <div data-i18n="กำหนดบังคับแนบเอกสารประกอบการแจ้ง">กำหนดบังคับแนบเอกสารประกอบการแจ้ง</div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage == "/SelfCertificate/DraftRequest" ? " active" : "")'>
+          <a asp-controller="SelfCertificate" asp-action="DraftRequest" class="menu-link">
+            <div data-i18n="รายงานหนังสือรับรอง">รายงานหนังสือรับรอง</div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage == "/SelfCertificate/Index" ? " active" : "")'>
+          <a asp-controller="SelfCertificate" asp-action="Index" class="menu-link">
+            <div data-i18n="ติดตามสถานะคำขอ">ติดตามสถานะคำขอ</div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage == "/SelfCertificate/Index" ? " active" : "")'>
+          <a asp-controller="SelfCertificate" asp-action="Index" class="menu-link">
+            <div data-i18n="หนังสือรับรองตนเอง">หนังสือรับรองตนเอง</div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage == "/SelfCertificate/Index" ? " active" : "")'>
+          <a asp-controller="SelfCertificate" asp-action="Index" class="menu-link">
+            <div data-i18n="ขอเปลี่ยนแปลงหนังสือรับรองฯ">ขอเปลี่ยนแปลงหนังสือรับรองฯ</div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage == "/SelfCertificate/Index" ? " active" : "")'>
+          <a asp-controller="SelfCertificate" asp-action="Index" class="menu-link">
+            <div data-i18n="ขออนุมัติการคืนน้ำหนักสินค้าส่งคืน">ขออนุมัติการคืนน้ำหนักสินค้าส่งคืน</div>
+          </a>
+        </li>
+        <li class='menu-item@(currentPage == "/SelfCertificate/Index" ? " active" : "")'>
+          <a asp-controller="SelfCertificate" asp-action="Index" class="menu-link">
+            <div data-i18n="ขอคืนน้ำหนักหนังสือรับรองฯ">ขอคืนน้ำหนักหนังสือรับรองฯ</div>
+          </a>
+        </li>
       </ul>
     </li>
 
     <!-- Components -->
-    <li class="menu-header small mt-5">
+    @* <li class="menu-header small mt-5">
       <span class="menu-header-text" data-i18n="Components">Components</span>
     </li>
     <!-- Cards -->
@@ -549,7 +675,7 @@
         <i class="menu-icon icon-base ri ri-article-line"></i>
         <div data-i18n="Documentation">Documentation</div>
       </a>
-    </li>
+    </li> *@
   </ul>
 
 </aside>

@@ -55,4 +55,9 @@ public class SelfCertificateController : Controller
 		TempData["SuccessMessage"] = "บันทึกคำขอ Self Certificate (แหล่งที่มาจากการซื้อขายในประเทศไทย) สำเร็จ";
 		return RedirectToAction(nameof(Index));
 	}
+
+	public IActionResult DraftRequest()
+	{
+		return View();
+	}
 }
