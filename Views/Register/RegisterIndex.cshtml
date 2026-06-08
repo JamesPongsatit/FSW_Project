@@ -1,0 +1,109 @@
+@{
+  ViewData["Title"] = "รายการขอสิทธิ์เข้าใช้งาน";
+}
+
+<h4 class="mb-1">รายการขอสิทธิ์เข้าใช้งานระบบ</h4>
+<p class="mb-4">ตรวจสอบสถานะการขอเป็นผู้มีสิทธิ์ขอหนังสือรับรองสุขภาพสัตว์น้ำ</p>
+
+<nav aria-label="breadcrumb" class="mb-4">
+  <ol class="breadcrumb breadcrumb-style1" style="font-size: 0.75rem;">
+    <li class="breadcrumb-item"><a href="javascript:void(0);">หน้าหลัก</a></li>
+    <li class="breadcrumb-item active">ขอสิทธิ์เข้าใช้งาน</li>
+  </ol>
+</nav>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="form-floating form-floating-outline">
+          <input type="text" class="form-control" id="searchCompany" placeholder="ชื่อบริษัท / เลขประจำตัวผู้เสียภาษี">
+          <label for="searchCompany">ค้นหาชื่อบริษัท / TAX ID</label>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="form-floating form-floating-outline">
+          <select class="form-select select2" id="statusFilter">
+            <option value="">ทั้งหมด</option>
+            <option value="pending">รอพิจารณา</option>
+            <option value="approved">อนุมัติแล้ว</option>
+            <option value="rejected">ปฏิเสธ</option>
+          </select>
+          <label for="statusFilter">สถานะ</label>
+        </div>
+      </div>
+      <div class="col-md-5 text-md-end d-flex align-items-center justify-content-md-end gap-2">
+        <button class="btn btn-outline-secondary"><i class="ri-refresh-line me-1"></i> ล้างค่า</button>
+        <a href="@Url.Action("RegisterForm")" class="btn btn-primary">
+          <i class="ri-add-line me-1"></i> ยื่นขอสิทธิ์ใหม่
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="table-responsive p-1">
+  <table class="table table-bordered align-middle mb-0 request-table-compact">
+    <thead class="text-center">
+      <tr>
+        <th style="width: 150px;">วันที่ยื่นคำขอ</th>
+        <th>ชื่อบริษัท / ผู้ประกอบการ</th>
+        <th>เลขประจำตัวผู้เสียภาษี</th>
+        <th class="text-center">สถานะ</th>
+        <th class="text-center" style="width: 200px;">จัดการ</th>
+      </tr>
+    </thead>
+    <tbody class="table-border-bottom-0">
+      <tr>
+        <td>28/04/2026</td>
+        <td><strong>บริษัท ตัวอย่างจำกัด (มหาชน)</strong></td>
+        <td>0-1055-64000-44-7</td>
+        <td class="text-center">
+          <span class="badge rounded-pill bg-label-warning">รอพิจารณา</span>
+        </td>
+        <td class="d-flex flex-wrap gap-1 justify-content-center">
+          <button class="btn btn-sm btn-icon btn-outline-info"><i class="ri ri-eye-line text-info"></i></button>
+                    
+          <button type="button" class="btn btn-sm btn-icon btn-outline-warning" title="แก้ไขคำขอ"
+                  data-bs-toggle="tooltip">
+            <i class="ri ri-pencil-line text-warning"></i>
+          </button>
+
+          <button type="button" class="btn btn-sm btn-icon btn-outline-danger" title="ลบคำขอ" data-bs-toggle="tooltip">
+            <i class="ri ri-delete-bin-line text-danger"></i>
+          </button>
+
+          <button type="button" class="btn btn-sm btn-icon btn-outline-secondary" title="ยกเลิกรายการ"
+                  data-bs-toggle="tooltip">
+            <i class="ri ri-close-circle-line text-secondary"></i>
+          </button>
+        </td>
+      </tr>
+      <tr>
+        <td>20/04/2026</td>
+        <td><strong>ร้านประมงไทย นำเข้า-ส่งออก</strong></td>
+        <td>3-1012-00000-00-0</td>
+        <td class="text-center">
+          <span class="badge rounded-pill bg-label-success">อนุมัติแล้ว</span>
+        </td>
+        <td class="d-flex flex-wrap gap-1 justify-content-center">
+          <button class="btn btn-sm btn-icon btn-outline-info"><i class="ri ri-eye-line text-info"></i></button>
+                    
+          <button type="button" class="btn btn-sm btn-icon btn-outline-warning" title="แก้ไขคำขอ"
+                  data-bs-toggle="tooltip">
+            <i class="ri ri-pencil-line text-warning"></i>
+          </button>
+
+          <button type="button" class="btn btn-sm btn-icon btn-outline-danger" title="ลบคำขอ" data-bs-toggle="tooltip">
+            <i class="ri ri-delete-bin-line text-danger"></i>
+          </button>
+
+          <button type="button" class="btn btn-sm btn-icon btn-outline-secondary" title="ยกเลิกรายการ"
+                  data-bs-toggle="tooltip">
+            <i class="ri ri-close-circle-line text-secondary"></i>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

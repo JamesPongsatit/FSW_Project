@@ -140,6 +140,14 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FyZHNcU3RhdGlzdGljcy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/INNO-Dev03/OneDrive/Desktop/Project/FSW_Project/FSW_Project/Views/Certification/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2VydGlmaWNhdGlvblxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/INNO-Dev03/OneDrive/Desktop/Project/FSW_Project/FSW_Project/Views/Certification/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2VydGlmaWNhdGlvblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/INNO-Dev03/OneDrive/Desktop/Project/FSW_Project/FSW_Project/Views/Charts/Apex.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2hhcnRzXEFwZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
@@ -542,6 +550,22 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/INNO-Dev03/OneDrive/Desktop/Project/FSW_Project/FSW_Project/Views/PSDeclaration/SelectType.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUFNEZWNsYXJhdGlvblxTZWxlY3RUeXBlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/INNO-Dev03/OneDrive/Desktop/Project/FSW_Project/FSW_Project/Views/Register/CreateHealthCertificate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVnaXN0ZXJcQ3JlYXRlSGVhbHRoQ2VydGlmaWNhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/INNO-Dev03/OneDrive/Desktop/Project/FSW_Project/FSW_Project/Views/Register/HealthCertificateRequestIndex.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVnaXN0ZXJcSGVhbHRoQ2VydGlmaWNhdGVSZXF1ZXN0SW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/INNO-Dev03/OneDrive/Desktop/Project/FSW_Project/FSW_Project/Views/Register/RegisterForm.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVnaXN0ZXJcUmVnaXN0ZXJGb3JtLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/INNO-Dev03/OneDrive/Desktop/Project/FSW_Project/FSW_Project/Views/Register/RegisterIndex.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVnaXN0ZXJcUmVnaXN0ZXJJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/INNO-Dev03/OneDrive/Desktop/Project/FSW_Project/FSW_Project/Views/SelfCertificate/CreateAquaculture.cshtml]

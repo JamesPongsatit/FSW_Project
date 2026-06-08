@@ -1,0 +1,341 @@
+@{
+    ViewData["Title"] = "สร้างคำขอหนังสือรับรองสุขภาพสัตว์น้ำ";
+}
+
+@section VendorStyles {
+    <link rel="stylesheet" href="~/vendor/libs/select2/select2.css" />
+    <link rel="stylesheet" href="~/vendor/libs/flatpickr/flatpickr.css" />
+}
+
+@section VendorScripts {
+    <script src="~/vendor/libs/select2/select2.js"></script>
+    <script src="~/vendor/libs/flatpickr/flatpickr.js"></script>
+}
+
+@* ************** Content ************** *@
+<h4 class="mb-1">สร้างคำขอหนังสือรับรองสุขภาพสัตว์น้ำ</h4>
+<p class="mb-1">ยื่นคำขอเพื่อออกหนังสือรับรองสุขภาพสัตว์น้ำเพื่อการส่งออกนอกราชอาณาจักร (Health Certificate)</p>
+
+<nav aria-label="breadcrumb" class="mb-6">
+    <ol class="breadcrumb breadcrumb-style1" style="--bs-breadcrumb-divider: '>'; font-size: 0.75rem;">
+        <li class="breadcrumb-item">
+            <a href="@Url.Action("Index", "HealthCertificate")" class="text-primary fw-semibold">หน้าหลัก</a>
+        </li>
+        <li class="breadcrumb-item active text-secondary">สร้างคำขอหนังสือรับรองฯ</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <div class="col-12">
+        <form method="post" action="#">
+            
+            <div class="nav-align-top nav-tabs-shadow mb-4">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li class="nav-item">
+                        <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab"
+                            data-bs-target="#tab-detail" aria-controls="tab-detail" aria-selected="true">
+                            <i class="ri ri-file-list-2-line me-1"></i> รายละเอียดคำขอ
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
+                            data-bs-target="#tab-species" aria-controls="tab-species" aria-selected="false">
+                            <i class="ri ri-list-check-3 me-1"></i> ข้อมูลสัตว์น้ำและแหล่งที่มา (จสน.)
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
+                            data-bs-target="#tab-evidence" aria-controls="tab-evidence" aria-selected="false">
+                            <i class="ri ri-folder-open-line me-1"></i> เอกสารแนบ
+                        </button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content">
+
+                    <div id="tab-detail" class="tab-pane fade show active">
+                        <div class="accordion accordion-custom-button mb-4" id="accordionHeader">
+                            <div class="accordion-item active">
+                                <h2 class="accordion-header" id="headingHeader">
+                                    <button type="button" class="accordion-button" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseHeaderContent" aria-expanded="true"
+                                        aria-controls="collapseHeaderContent">
+                                        <i class="icon-base ri ri-information-line me-2"></i>
+                                        ข้อมูลทั่วไปของคำขอ
+                                    </button>
+                                </h2>
+                                <div id="collapseHeaderContent" class="accordion-collapse collapse show"
+                                    aria-labelledby="headingHeader">
+                                    <div class="accordion-body p-0">
+
+                                        <div class="p-4 border-bottom">
+                                            <div class="row g-4">
+                                                <div class="col-md-4">
+                                                    <div class="form-floating form-floating-outline">
+                                                        <select id="requestType" class="select2 form-select" required>
+                                                            <option value="1" selected>คำขอหนังสือรับรองฯ</option>
+                                                            <option value="2">คำขอยกเลิกหนังสือรับรองฯ</option>
+                                                            <option value="3">คำขอหนังสือรับรองฯ ฉบับทดแทน (Replace)</option>
+                                                            <option value="4">คำขอให้เข้าตรวจสัตว์น้ำก่อนส่งออก</option>
+                                                            <option value="5">คำขอเอกสาร To Whom</option>
+                                                            <option value="6">คำขอทั่วไปอื่น ฯ </option>
+                                                        </select>
+                                                        <label for="requestType">ประเภทคำขอ <span class="text-danger">●</span></label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-floating form-floating-outline">
+                                                        <input type="text" class="form-control bg-light" id="submitChannel" value="ระบบออนไลน์ (e-Service)" readonly />
+                                                        <label>ช่องทางการยื่น</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-floating form-floating-outline">
+                                                        <select id="certFormType" class="select2 form-select" required>
+                                                            <option value="">-- เลือกแบบฟอร์ม --</option>
+                                                            <option value="F01">แบบฟอร์มมาตรฐาน (Standard)</option>
+                                                            <option value="F02">แบบฟอร์มเฉพาะส่งออกจีน (China)</option>
+                                                        </select>
+                                                        <label for="certFormType">รูปแบบฟอร์มหนังสือรับรอง <span class="text-danger">●</span></label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="p-4 border-bottom">
+                                            <h6 class="mb-3 fw-semibold"><i class="ri ri-user-star-line me-1 text-primary"></i> ข้อมูลผู้ส่งออก / ตัวแทน</h6>
+                                            <div class="row g-4">
+                                                <div class="col-md-6">
+                                                    <div class="form-floating form-floating-outline">
+                                                        <select id="selectExporter" class="select2 form-select" required>
+                                                            <option value="">-- เลือก --</option>
+                                                            <option value="1" selected>บริษัท อินโนเวชั่นส์ โซลูชั่น แอนด์ เซอร์วิส จำกัด</option>
+                                                        </select>
+                                                        <label for="selectExporter">ผู้ประกอบการ/ผู้ส่งออก <span class="text-danger">●</span></label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-floating form-floating-outline">
+                                                        <input type="text" class="form-control bg-light" id="agentName" value="นาย สมชาย รักษาผล" readonly />
+                                                        <label>ผู้ใช้งาน / ตัวแทน</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="p-4">
+                                            <h6 class="mb-3 fw-semibold"><i class="ri ri-ship-2-line me-1 text-primary"></i> ข้อมูลการส่งออก</h6>
+                                            <div class="row g-4">
+                                                <div class="col-md-6">
+                                                    <div class="form-floating form-floating-outline">
+                                                        <select id="selectCountry" class="select2 form-select" required>
+                                                            <option value="">-- เลือกประเทศปลายทาง --</option>
+                                                            <option value="CN">จีน (China)</option>
+                                                            <option value="JP">ญี่ปุ่น (Japan)</option>
+                                                            <option value="US">สหรัฐอเมริกา (USA)</option>
+                                                        </select>
+                                                        <label for="selectCountry">ประเทศปลายทาง <span class="text-danger">●</span></label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-floating form-floating-outline">
+                                                        <input type="text" id="exportDate" class="form-control flatpickr-date" placeholder="วว/ดด/ปปปป" required />
+                                                        <label for="exportDate">วันที่ส่งออก (คาดการณ์) <span class="text-danger">●</span></label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-floating form-floating-outline">
+                                                        <select id="receiveTime" class="select2 form-select" required>
+                                                            <option value="">-- เลือกรอบ --</option>
+                                                            <option value="morning">รอบเช้า (08:30 - 12:00) [โควตาว่าง: 15]</option>
+                                                            <option value="afternoon">รอบบ่าย (13:00 - 16:30) [โควตาว่าง: 30]</option>
+                                                        </select>
+                                                        <label for="receiveTime">รอบเวลาที่ต้องการรับเอกสาร <span class="text-danger">●</span></label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-floating form-floating-outline">
+                                                        <select id="dofDept" class="select2 form-select" required>
+                                                            <option value="">-- เลือกหน่วยงาน --</option>
+                                                            <option value="1" selected>กองตรวจสอบคุณภาพสินค้าประมง (กตส.)</option>
+                                                        </select>
+                                                        <label for="dofDept">หน่วยงานที่ต้องการยื่นเรื่อง <span class="text-danger">●</span></label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="tab-species" class="tab-pane fade" role="tabpanel">
+                        
+                        <div class="card shadow-none border border-primary mb-4">
+                            <div class="card-header d-flex justify-content-between align-items-center bg-label-primary pb-2 pt-3">
+                                <h6 class="mb-0 fw-semibold text-primary"><i class="ri-file-paper-2-line me-1"></i> อ้างอิงหนังสือกำกับการจำหน่าย (จสน. / APD)</h6>
+                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalSearchJSN">
+                                    <i class="ri-search-line me-1"></i> ค้นหาและเพิ่ม จสน.
+                                </button>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered mb-0 small align-middle">
+                                        <thead class="text-center table-light">
+                                            <tr>
+                                                <th style="width:40px;">#</th>
+                                                <th>เลขที่ จสน.</th>
+                                                <th>ชนิดสัตว์น้ำ</th>
+                                                <th>ฟาร์มแหล่งที่มา / สอ.3 / สอ.4</th>
+                                                <th class="text-end">น้ำหนักคงเหลือ (กก.)</th>
+                                                <th style="width:160px;" class="text-center">ตัดยอดเพื่อขอใบรับรอง (กก.) <span class="text-danger">*</span></th>
+                                                <th style="width:50px;"></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="text-center text-muted">1</td>
+                                                <td><span class="fw-semibold">MD-2569-001234</span></td>
+                                                <td><span class="fst-italic">Penaeus vannamei</span> (กุ้งขาว)</td>
+                                                <td>
+                                                    ฟาร์มกุ้งสมบูรณ์ (TH-12345) <br>
+                                                    <span class="badge bg-label-success mt-1" style="font-size: 0.65rem;">สอ.4 ปกติ (หมดอายุ 31/12/2026)</span>
+                                                </td>
+                                                <td class="text-end text-success fw-bold">1,500.00</td>
+                                                <td>
+                                                    <input type="number" class="form-control form-control-sm text-end" placeholder="0.00" value="500.00" min="0" max="1500" step="0.01">
+                                                </td>
+                                                <td class="text-center">
+                                                    <button type="button" class="btn btn-sm btn-icon btn-outline-danger"><i class="ri ri-delete-bin-line text-danger"></i></button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                        <tfoot class="table-light">
+                                            <tr>
+                                                <td colspan="5" class="text-end fw-semibold">รวมน้ำหนักที่นำมาตัดยอดทั้งหมด:</td>
+                                                <td class="text-end fw-bold text-primary">500.00</td>
+                                                <td></td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card shadow-none border">
+                            <div class="card-header d-flex justify-content-between align-items-center bg-light pb-2 pt-3">
+                                <h6 class="mb-0 fw-semibold"><i class="ri-fish-line text-primary me-1"></i> รายการสัตว์น้ำที่ขอส่งออก (Species to export)</h6>
+                                <button type="button" class="btn btn-outline-primary btn-sm">
+                                    <i class="ri-add-line me-1"></i> เพิ่มชนิดสัตว์น้ำ
+                                </button>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered mb-0 small align-middle">
+                                        <thead class="text-center table-light">
+                                            <tr>
+                                                <th style="width:40px;">#</th>
+                                                <th>ชื่อวิทยาศาสตร์ (Scientific Name)</th>
+                                                <th>ชื่อสามัญ (Common Name)</th>
+                                                <th>ระยะ/ประเภท (Product Type)</th>
+                                                <th class="text-end">จำนวน (Pieces/Kgs)</th>
+                                                <th style="width:90px;">จัดการ</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="text-center text-muted">1</td>
+                                                <td class="fst-italic fw-semibold">Penaeus vannamei</td>
+                                                <td>Whiteleg shrimp</td>
+                                                <td>Live / L14</td>
+                                                <td class="text-end">500.00 Kgs</td>
+                                                <td class="text-center">
+                                                    <div class="d-flex gap-1 justify-content-center">
+                                                        <button type="button" class="btn btn-sm btn-icon btn-outline-warning"><i class="ri ri-pencil-line text-warning"></i></button>
+                                                        <button type="button" class="btn btn-sm btn-icon btn-outline-danger"><i class="ri ri-delete-bin-line text-danger"></i></button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div id="tab-evidence" class="tab-pane fade" role="tabpanel">
+                        <div class="d-flex justify-content-end mb-3">
+                            <button type="button" class="btn btn-outline-primary btn-sm">
+                                <i class="ri-upload-2-line me-1"></i> อัปโหลดเอกสารแนบ
+                            </button>
+                        </div>
+                        <div class="table-responsive border rounded">
+                            <table class="table table-hover align-middle small mb-0">
+                                <thead class="text-center table-light">
+                                    <tr>
+                                        <th style="width:50px;">#</th>
+                                        <th>ประเภท/ชื่อเอกสารประกอบ</th>
+                                        <th>ไฟล์แนบ</th>
+                                        <th style="width:80px;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="text-center text-muted">1</td>
+                                        <td>Commercial Invoice</td>
+                                        <td>
+                                            <a href="#" class="text-primary text-decoration-none">
+                                                <i class="ri-file-pdf-line text-danger me-1 fs-5 align-middle"></i> Invoice_INV2604.pdf
+                                            </a>
+                                        </td>
+                                        <td class="text-center">
+                                            <button type="button" class="btn btn-sm btn-icon btn-outline-danger"><i class="ri-delete-bin-line"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="mt-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="signCheckbox" required>
+                                <label class="form-check-label text-muted small" for="signCheckbox">
+                                    ข้าพเจ้าขอรับรองว่าเอกสารและข้อความข้างต้นเป็นความจริงทุกประการ พร้อมทั้งขอดำเนินการ <strong>"ลงลายมือชื่ออิเล็กทรอนิกส์"</strong> และแนบตราประทับบริษัท
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    </div></div><div class="d-flex justify-content-between mt-4">
+                <a href="@Url.Action("Index", "HealthCertificate")" class="btn btn-label-secondary">
+                    <i class="ri ri-arrow-left-line me-1"></i> ยกเลิก
+                </a>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-outline-info" title="ดูตัวอย่าง PDF ก่อนยื่น">
+                        <i class="ri ri-file-search-line me-1"></i> Preview PDF/A-3
+                    </button>
+                    <button type="button" class="btn btn-outline-primary">
+                        <i class="ri ri-save-line me-1"></i> บันทึกร่าง (Save Draft)
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="ri ri-send-plane-line me-1"></i> ยื่นคำขอ
+                    </button>
+                </div>
+            </div>
+
+        </form>
+    </div>
+    </div>
+    @section PageScripts {
+<script>
+    $(document).ready(function() {
+        // Init Select2
+        $('.select2').select2({ width: '100%' });
+        
+        // Init Flatpickr
+        flatpickr('.flatpickr-date', {
+            dateFormat: 'd/m/Y',
+            allowInput: true
+        });
+    });
+</script>
+}

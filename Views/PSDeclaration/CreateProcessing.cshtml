@@ -14,11 +14,15 @@ ViewData["Title"] = "คำขอใบรับรองการแปรร�
 
 
 @* ************** Content ************** *@
-<h4 class="mb-1">สร้างคำร้อง</h4>
-<p class="mb-1">สร้างคำร้องแจ้งความประสงค์ใบรับรองการแปรรูปสัตว์น้ำ</p>
+@* <h4 class="mb-1">สร้างคำร้อง</h4>
+<p class="mb-1">สร้างคำร้องแจ้งความประสงค์ใบรับรองการแปรรูปสัตว์น้ำ</p> *@
+
+<h4 class="mb-1">แก้ไขร่างคำขอหนังสือรับรองเลขที่ SC-2026-000-3</h4>
+<p class="mb-1">แก้ไขร่างหนังสือรับรองในการแจ้งแหล่งที่มาของสัตว์น้ำหรือผลิตภัณฑ์สัตว์น้ำในการส่งออก
+  (กรณีแหล่งที่มาจากการซื้อขายในประเทศไทย)</p>
 
 <!-- Breadcrumb -->
-<nav aria-label="breadcrumb" class="mb-6">
+@* <nav aria-label="breadcrumb" class="mb-6">
     <ol class="breadcrumb breadcrumb-style1" style="--bs-breadcrumb-divider: '>'; font-size: 0.75rem;">
         <li class="breadcrumb-item">
             <a href="@Url.Action("Index", "PSDeclaration")" class="text-primary fw-semibold">ขอใบรับรอง PS/Declaration</a>
@@ -28,7 +32,20 @@ ViewData["Title"] = "คำขอใบรับรองการแปรร�
         </li>
         <li class="breadcrumb-item active text-secondary">ใบรับรองการแปรรูปสัตว์น้ำ (Processing Statement)</li>
     </ol>
-</nav>
+</nav> *@
+
+  <nav aria-label="breadcrumb" class="mb-6">
+    <ol class="breadcrumb breadcrumb-style1" style="--bs-breadcrumb-divider: '>'; font-size: 0.75rem;">
+      <li class="breadcrumb-item">
+        <a href="@Url.Action("Index", "SelfCertificate")" class="text-primary fw-semibold">ค้นหาหนังสือรับรองตนเอง</a>
+      </li>
+      <li class="breadcrumb-item">
+        <a href="@Url.Action("SelectType", "SelfCertificate")"
+           class="text-primary fw-semibold">เลือกรายการหนังสือรับรอง</a>
+      </li>
+      <li class="breadcrumb-item active text-secondary">Self Certificate (แหล่งที่มาจากการนำเข้า)</li>
+    </ol>
+  </nav>
 
 <div class="row">
     <div class="col-12">

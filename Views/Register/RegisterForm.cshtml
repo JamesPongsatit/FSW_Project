@@ -1,0 +1,130 @@
+@{
+    ViewData["Title"] = "ยื่นคำขอขอสิทธิ์เข้าใช้งาน";
+}
+
+@section VendorStyles {
+    <link rel="stylesheet" href="~/vendor/libs/select2/select2.css" />
+}
+
+<h4 class="mb-1">ลงทะเบียนเป็นผู้มีสิทธิ์ขอหนังสือรับรองฯ</h4>
+<p class="mb-4">กรุณากรอกข้อมูลให้ครบถ้วนและแนบไฟล์เอกสารตามที่กรมประมงกำหนด</p>
+
+<div class="row">
+    <div class="col-lg-8">
+        <form id="formRegister" onsubmit="return false">
+            <div class="card mb-4">
+                <div class="card-header border-bottom">
+                    <h5 class="card-title mb-0"><i class="ri-bank-line me-2"></i>ข้อมูลสถานประกอบการ / บริษัท</h5>
+                </div>
+                <div class="card-body pt-4">
+                    <div class="row g-4">
+                        <div class="col-md-12">
+                            <div class="form-floating form-floating-outline">
+                                <input type="text" class="form-control" id="compName" placeholder="ชื่อบริษัทภาษาไทย" required>
+                                <label for="compName">ชื่อบริษัท / สถานประกอบการ (ภาษาไทย) <span class="text-danger">*</span></label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating form-floating-outline">
+                                <input type="text" class="form-control" id="taxId" placeholder="เลขประจำตัวผู้เสียภาษี 13 หลัก" maxlength="13">
+                                <label for="taxId">เลขประจำตัวผู้เสียภาษี <span class="text-danger">*</span></label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating form-floating-outline">
+                                <select class="form-select select2" id="compType">
+                                    <option value="">-- เลือกประเภท --</option>
+                                    <option value="1">ผู้เพาะเลี้ยงสัตว์น้ำเพื่อการส่งออก</option>
+                                    <option value="2">ผู้รวบรวมสัตว์น้ำเพื่อการส่งออก</option>
+                                    <option value="3">ผู้ประกอบการส่งออก</option>
+                                </select>
+                                <label for="compType">ประเภทผู้ประกอบการ</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-floating form-floating-outline">
+                                <textarea class="form-control" id="address" style="height: 80px" placeholder="ที่อยู่บริษัท"></textarea>
+                                <label for="address">ที่อยู่สถานประกอบการ</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header border-bottom">
+                    <h5 class="card-title mb-0"><i class="ri-user-follow-line me-2"></i>ข้อมูลผู้รับผิดชอบ / ตัวแทนยื่นคำขอ</h5>
+                </div>
+                <div class="card-body pt-4">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="form-floating form-floating-outline">
+                                <input type="text" class="form-control" id="contactName" placeholder="ชื่อ-นามสกุล">
+                                <label for="contactName">ชื่อ-นามสกุล ผู้ติดต่อ <span class="text-danger">*</span></label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating form-floating-outline">
+                                <input type="tel" class="form-control" id="phone" placeholder="0XXXXXXXXX">
+                                <label for="phone">เบอร์โทรศัพท์ติดต่อ</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header border-bottom d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0"><i class="ri-attachment-line me-2"></i>เอกสารแนบประกอบคำขอ</h5>
+                    <span class="text-muted small">ไฟล์ PDF, JPG, PNG (ไม่เกิน 5MB)</span>
+                </div>
+                <div class="card-body pt-4">
+                    <div class="mb-4 border-bottom pb-3">
+                        <label class="form-label fw-semibold">1. สำเนาหนังสือรับรองการจดทะเบียนนิติบุคคล</label>
+                        <input class="form-control" type="file" id="file1">
+                    </div>
+                    <div class="mb-4 border-bottom pb-3">
+                        <label class="form-label fw-semibold">2. สำเนาบัตรประชาชนผู้มีอำนาจลงนาม</label>
+                        <input class="form-control" type="file" id="file2">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label fw-semibold">3. หนังสือมอบอำนาจ (กรณีเป็นตัวแทน)</label>
+                        <input class="form-control" type="file" id="file3">
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+                <a href="@Url.Action("RegisterIndex")" class="btn btn-outline-secondary">
+                    <i class="ri-close-line me-1"></i> ยกเลิก
+                </a>
+                <button type="submit" class="btn btn-primary px-5">
+                    <i class="ri-send-plane-fill me-1"></i> ยื่นคำขอลงทะเบียน
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card bg-label-primary border-0">
+            <div class="card-body">
+                <h6 class="fw-bold mb-3"><i class="ri-information-fill me-1"></i> ขั้นตอนการอนุมัติสิทธิ์</h6>
+                <ul class="list-unstyled mb-0" style="font-size: 0.85rem; line-height: 1.8;">
+                    <li><i class="ri-checkbox-circle-line me-2 text-primary"></i>1. ผู้ประกอบการยื่นคำขอผ่านระบบ</li>
+                    <li><i class="ri-checkbox-circle-line me-2 text-primary"></i>2. เจ้าหน้าที่ตรวจสอบความถูกต้องเอกสาร</li>
+                    <li><i class="ri-checkbox-circle-line me-2 text-primary"></i>3. <strong>หัวหน้าหน่วยงานอนุมัติคำขอ</strong></li>
+                    <li><i class="ri-checkbox-circle-line me-2 text-primary"></i>4. ผู้ใช้งานได้รับสิทธิ์เข้าใช้งานระบบ</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section VendorScripts {
+    <script src="~/vendor/libs/select2/select2.js"></script>
+    <script>
+        $(function() {
+            $('.select2').select2();
+        });
+    </script>
+}
