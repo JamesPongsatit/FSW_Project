@@ -1,0 +1,598 @@
+@model AspnetCoreMvcFull.Models.SelfCertificateCreateViewModel
+
+@{
+  ViewData["Title"] = $"สร้างคำขอ Self Certificate - {Model.SourceType.Title}";
+}
+
+@section VendorStyles {
+  <link rel="stylesheet" href="~/vendor/libs/select2/select2.css" />
+  <link rel="stylesheet" href="~/vendor/libs/flatpickr/flatpickr.css" />
+  <style>
+    .self-cert-create {
+      --sc-primary: var(--bs-primary);
+      --sc-border: #e7e7ef;
+      --sc-soft: #f7f8fb;
+      --sc-text: #384551;
+    }
+
+    .self-cert-create .page-eyebrow {
+      color: #6b7280;
+      font-size: .875rem;
+      line-height: 1.55;
+      max-width: 980px;
+    }
+
+    .self-cert-create .workflow-crumb {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+      color: #8a8f98;
+      font-size: .8125rem;
+    }
+
+    .self-cert-create .workflow-crumb span:not(:last-child)::after {
+      content: ">";
+      color: #b0b5bd;
+      margin-left: .35rem;
+    }
+
+    .sc-step-shell {
+      background: #fff;
+      border: 1px solid var(--sc-border);
+      border-radius: .375rem;
+      box-shadow: 0 .25rem .875rem rgba(38, 43, 67, .06);
+      overflow: hidden;
+    }
+
+    .sc-step-nav {
+      border-bottom: 1px solid var(--sc-border);
+      gap: .25rem;
+      padding: 0 1rem;
+      white-space: nowrap;
+    }
+
+    .sc-step-nav .nav-link {
+      align-items: center;
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      color: #566a7f;
+      display: inline-flex;
+      font-weight: 600;
+      gap: .45rem;
+      min-height: 3.25rem;
+      padding: .95rem .85rem .9rem;
+    }
+
+    .sc-step-nav .nav-link.active {
+      border-bottom-color: var(--sc-primary);
+      color: var(--sc-primary);
+    }
+
+    .sc-step-content {
+      padding: 1.25rem;
+    }
+
+    .sc-section {
+      border: 1px solid var(--sc-border);
+      border-radius: .375rem;
+      margin-bottom: 1rem;
+      padding: 1rem;
+    }
+
+    .sc-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .sc-section-title {
+      align-items: center;
+      color: var(--sc-text);
+      display: flex;
+      font-size: 1rem;
+      font-weight: 700;
+      gap: .5rem;
+      margin-bottom: .85rem;
+    }
+
+    .sc-mini-check {
+      align-items: flex-start;
+      background: var(--sc-soft);
+      border: 1px solid var(--sc-border);
+      border-radius: .375rem;
+      display: flex;
+      gap: .75rem;
+      height: 100%;
+      padding: .85rem;
+    }
+
+    .sc-form-actions {
+      align-items: center;
+      background: #fff;
+      border-top: 1px solid var(--sc-border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+    }
+
+    @@media (max-width: 767.98px) {
+      .sc-step-nav {
+        overflow-x: auto;
+        padding: 0 .75rem;
+      }
+
+      .sc-step-content {
+        padding: 1rem;
+      }
+
+      .sc-form-actions .btn {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+}
+
+@section VendorScripts {
+  <script src="~/vendor/libs/select2/select2.js"></script>
+  <script src="~/vendor/libs/flatpickr/flatpickr.js"></script>
+}
+
+<div class="self-cert-create">
+  <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
+    <div>
+      <h4 class="mb-1">สร้างคำขอหนังสือรับรองตนเอง</h4>
+      <p class="page-eyebrow mb-1">
+        สร้างคำขอหนังสือรับรองตนเองในการแจ้งแหล่งที่มาของสัตว์น้ำหรือผลิตภัณฑ์สัตว์น้ำในการส่งออก
+      </p>
+      <div class="workflow-crumb">
+        <span>ค้นหาหนังสือรับรองตนเอง</span>
+        <span>เลือกรายการหนังสือรับรอง</span>
+        <span>Self Certificate (@Model.SourceType.Subtitle)</span>
+      </div>
+    </div>
+    <a class="btn btn-outline-secondary" asp-controller="SelfCertificate" asp-action="SelectType">
+      <i class="ri ri-arrow-left-line me-1"></i>กลับไปเลือกประเภท
+    </a>
+  </div>
+
+  <form method="post" asp-controller="SelfCertificate" asp-action="@Model.SourceType.CreateAction" id="selfCertCreateForm">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="requestAction" id="requestAction" value="submit-signed" />
+
+    <div class="sc-step-shell">
+      <ul class="nav nav-tabs sc-step-nav" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="step-detail-tab" data-bs-toggle="tab" data-bs-target="#step-detail" type="button" role="tab" aria-controls="step-detail" aria-selected="true">
+            <i class="ri ri-file-list-3-line"></i>
+            รายละเอียดคำขอ
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="step-production-tab" data-bs-toggle="tab" data-bs-target="#step-production" type="button" role="tab" aria-controls="step-production" aria-selected="false">
+            <i class="ri ri-list-check-3"></i>
+            รายการข้อมูลการผลิต
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="step-evidence-tab" data-bs-toggle="tab" data-bs-target="#step-evidence" type="button" role="tab" aria-controls="step-evidence" aria-selected="false">
+            <i class="ri ri-folder-open-line"></i>
+            หลักฐานประกอบ
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content sc-step-content">
+        <div class="tab-pane fade show active" id="step-detail" role="tabpanel" aria-labelledby="step-detail-tab">
+          <div class="sc-section">
+            <div class="sc-section-title">
+              <i class="ri ri-file-info-line text-primary"></i>
+              รายละเอียดประเภทเอกสารส่วนหัว
+            </div>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label">ประเภทคำขอ</label>
+                <input class="form-control" value="@Model.SourceType.Title" readonly />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">รายการหนังสือรับรอง</label>
+                <input class="form-control" value="Self Certificate" readonly />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">ช่องทางการยื่น</label>
+                <input class="form-control" value="ระบบอิเล็กทรอนิกส์ / Mockup" readonly />
+              </div>
+            </div>
+          </div>
+
+          <div class="sc-section">
+            <div class="sc-section-title">
+              <i class="ri ri-user-3-line text-primary"></i>
+              ผู้ผ่านพิธีการและข้อมูลผู้ส่งออก
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">ผู้ส่งออก <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <button type="button" class="btn btn-outline-secondary" title="ค้นหาผู้ส่งออก">
+                    <i class="ri ri-search-line"></i>
+                  </button>
+                  <input class="form-control" value="@Model.Draft.Exporter" required />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">ผู้รับมอบอำนาจ/ผู้ลงนาม <span class="text-danger">*</span></label>
+                <input class="form-control" value="@Model.Draft.AuthorizedPerson" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">หน่วยงานที่ออกเอกสาร <span class="text-danger">*</span></label>
+                <select class="form-select select2" required>
+                  <option selected>กองตรวจสอบเรือประมง สินค้าสัตว์น้ำ และปัจจัยการผลิต</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">ชี้แจงต่อเจ้าหน้าที่/ด่านตรวจประมง <span class="text-danger">*</span></label>
+                <select class="form-select select2" required>
+                  @foreach (var checkpoint in Model.FisheryCheckpoints)
+                  {
+                    <option selected="@(checkpoint == Model.Draft.Checkpoint)">@checkpoint</option>
+                  }
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="sc-section">
+            <div class="sc-section-title">
+              <i class="ri ri-ship-2-line text-primary"></i>
+              แจ้งความประสงค์และรายละเอียดสินค้า
+            </div>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label">ประเทศปลายทาง <span class="text-danger">*</span></label>
+                <select class="form-select select2" required>
+                  @foreach (var country in Model.Countries)
+                  {
+                    <option selected="@(country == Model.Draft.DestinationCountry)">@country</option>
+                  }
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">วันที่ส่งออก <span class="text-danger">*</span></label>
+                <input class="form-control flatpickr-date" value="@Model.Draft.ExportDate" required />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">ลักษณะการขอ</label>
+                <input class="form-control" value="ขอใหม่" readonly />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">HS Code</label>
+                <input class="form-control" value="@Model.Draft.HsCode" />
+              </div>
+              <div class="col-md-8">
+                <label class="form-label">Process Fishery Products</label>
+                <input class="form-control" value="@Model.Draft.ProductName" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">ชื่อวิทยาศาสตร์สัตว์น้ำ</label>
+                <input class="form-control" value="@Model.Draft.ScientificName" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Approval Number of Processing Plant</label>
+                <input class="form-control" value="@Model.Draft.FactoryApprovalNo" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">น้ำหนักวัตถุดิบที่ใช้ผลิต</label>
+                <div class="input-group">
+                  <input class="form-control text-end" value="@Model.Draft.RawMaterialWeightKg.ToString("N3")" />
+                  <span class="input-group-text">KGM</span>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">น้ำหนักสุทธิที่ขอส่งออก</label>
+                <div class="input-group">
+                  <input class="form-control text-end" value="@Model.Draft.NetWeightKg.ToString("N3")" />
+                  <span class="input-group-text">KGM</span>
+                </div>
+              </div>
+              <div class="col-12">
+                <label class="form-label">หมายเหตุประกอบการพิจารณา</label>
+                <textarea class="form-control" rows="3">คำขอนี้เป็นข้อมูล mock สำหรับสาธิตการเชื่อมโยงแหล่งที่มา การตรวจมาตรการ และการออกหนังสือรับรองตาม TOR</textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-end">
+            <button type="button" class="btn btn-primary" onclick="showWizardStep('#step-production-tab')">
+              ถัดไป <i class="ri ri-arrow-right-line ms-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="step-production" role="tabpanel" aria-labelledby="step-production-tab">
+          <div class="sc-section">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <div class="sc-section-title mb-0">
+                <i class="ri ri-list-check-3 text-primary"></i>
+                รายการข้อมูลการผลิต / รุ่นส่งออก
+              </div>
+              <button type="button" class="btn btn-outline-primary btn-sm" onclick="alert('เพิ่มรุ่นการผลิต RMBS2/P2 (โหมดจำลอง)')">
+                <i class="ri ri-add-line me-1"></i>เพิ่มรุ่น
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-bordered mb-0 small">
+                <thead class="table-light text-center">
+                  <tr>
+                    <th>Lot/RMBS2/P2</th>
+                    <th>สินค้า</th>
+                    <th>วันที่ผลิต</th>
+                    <th>Invoice</th>
+                    <th class="text-end">บรรจุภัณฑ์</th>
+                    <th class="text-end">น้ำหนักวัตถุดิบ</th>
+                    <th class="text-end">น้ำหนักสุทธิ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @foreach (var line in Model.ProductionLines)
+                  {
+                    <tr>
+                      <td class="fw-semibold">@line.LotNo</td>
+                      <td>@line.ProductName</td>
+                      <td>@line.ProcessDate</td>
+                      <td>@line.InvoiceNo</td>
+                      <td class="text-end">@line.PackageCount.ToString("N0")</td>
+                      <td class="text-end">@line.RawMaterialWeightKg.ToString("N3") กก.</td>
+                      <td class="text-end">@line.NetWeightKg.ToString("N3") กก.</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <div class="sc-mini-check">
+                <span class="badge bg-label-info rounded-circle p-2"><i class="ri ri-links-line"></i></span>
+                <div>
+                  <div class="fw-semibold">เชื่อมโยงรุ่นผลิต</div>
+                  <div class="text-muted small">ตรวจ RMBS2/P2 กับเอกสารต้นทางและน้ำหนักคงเหลือ</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="sc-mini-check">
+                <span class="badge bg-label-warning rounded-circle p-2"><i class="ri ri-error-warning-line"></i></span>
+                <div>
+                  <div class="fw-semibold">ตรวจมาตรการประเทศคู่ค้า</div>
+                  <div class="text-muted small">บล็อกหรือเตือนเมื่อสินค้า/ประเทศปลายทางติดเงื่อนไข</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="sc-mini-check">
+                <span class="badge bg-label-success rounded-circle p-2"><i class="ri ri-scales-3-line"></i></span>
+                <div>
+                  <div class="fw-semibold">เตรียมตัดน้ำหนัก</div>
+                  <div class="text-muted small">คำนวณน้ำหนักที่จะใช้ตอนอนุมัติหนังสือรับรอง</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <button type="button" class="btn btn-outline-secondary" onclick="showWizardStep('#step-detail-tab')">
+              <i class="ri ri-arrow-left-line me-1"></i>ย้อนกลับ
+            </button>
+            <button type="button" class="btn btn-primary" onclick="showWizardStep('#step-evidence-tab')">
+              ถัดไป <i class="ri ri-arrow-right-line ms-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="step-evidence" role="tabpanel" aria-labelledby="step-evidence-tab">
+          <div class="sc-section">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <div class="sc-section-title mb-0">
+                <i class="ri ri-folder-open-line text-primary"></i>
+                เอกสารอ้างอิงแหล่งที่มาและหลักฐานประกอบ
+              </div>
+              <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#referenceModal">
+                <i class="ri ri-add-line me-1"></i>เพิ่มเอกสาร
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-bordered mb-0 small">
+                <thead class="table-light text-center">
+                  <tr>
+                    <th>แหล่งข้อมูล</th>
+                    <th>ประเภท</th>
+                    <th>เลขที่เอกสาร</th>
+                    <th>วันที่เอกสาร</th>
+                    <th>คงเหลือ</th>
+                    <th>สถานะ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @foreach (var reference in Model.ReferenceDocuments)
+                  {
+                    <tr>
+                      <td>@reference.SourceSystem</td>
+                      <td>@reference.DocumentType</td>
+                      <td class="fw-semibold">@reference.DocumentNo</td>
+                      <td>@reference.IssueDate</td>
+                      <td class="text-end">@reference.RemainingWeightKg.ToString("N3") กก.</td>
+                      <td class="text-center"><span class="badge bg-label-@reference.StatusTone">@reference.StatusText</span></td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <div class="sc-mini-check">
+                <span class="badge bg-label-success rounded-circle p-2"><i class="ri ri-check-line"></i></span>
+                <div>
+                  <div class="fw-semibold">เอกสารอ้างอิงครบ</div>
+                  <div class="text-muted small">@string.Join(", ", Model.SourceType.RequiredReferences)</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="sc-mini-check">
+                <span class="badge bg-label-primary rounded-circle p-2"><i class="ri ri-quill-pen-line"></i></span>
+                <div>
+                  <div class="fw-semibold">พร้อมลงนามอิเล็กทรอนิกส์</div>
+                  <div class="text-muted small">ผู้รับมอบอำนาจยืนยัน PIN และรับรองข้อมูลก่อนส่งคำขอ</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="sc-mini-check">
+                <span class="badge bg-label-info rounded-circle p-2"><i class="ri ri-file-pdf-2-line"></i></span>
+                <div>
+                  <div class="fw-semibold">เตรียมออก PDF/A-3</div>
+                  <div class="text-muted small">หลังอนุมัติ ระบบสร้างหนังสือรับรองและไฟล์แนบ metadata</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <button type="button" class="btn btn-outline-secondary" onclick="showWizardStep('#step-production-tab')">
+              <i class="ri ri-arrow-left-line me-1"></i>ย้อนกลับ
+            </button>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#signatureModal">
+              <i class="ri ri-quill-pen-line me-1"></i>ลงนามและยื่นคำขอ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-form-actions">
+        <div class="d-flex flex-wrap gap-2">
+          <button type="submit" class="btn btn-outline-secondary" onclick="document.getElementById('requestAction').value='save-draft'">
+            <i class="ri ri-draft-line me-1"></i>บันทึกร่าง
+          </button>
+          <a class="btn btn-outline-info" asp-controller="SelfCertificate" asp-action="RequestMonitor" asp-route-requestNo="@Model.Draft.RequestNo">
+            <i class="ri ri-route-line me-1"></i>ดูตัวอย่างสถานะ
+          </a>
+        </div>
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#signatureModal">
+          <i class="ri ri-quill-pen-line me-1"></i>ลงนามและยื่นคำขอ
+        </button>
+      </div>
+    </div>
+
+    <div class="modal fade" id="referenceModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">เพิ่มเอกสารอ้างอิงแหล่งที่มา</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">แหล่งที่มา</label>
+                <select class="form-select">
+                  <option>สายข้อมูลในระบบ [FSW/PPS/TFCC]</option>
+                  <option>สายนอกระบบ [เอกสารแนบ]</option>
+                  <option>Sandbox/Mock API</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">ประเภทเอกสาร</label>
+                <select class="form-select">
+                  @foreach (var reference in Model.SourceType.RequiredReferences)
+                  {
+                    <option>@reference</option>
+                  }
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">เลขที่เอกสาร</label>
+                <input class="form-control" placeholder="ระบุเลขที่เอกสาร" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">วันที่เอกสาร</label>
+                <input class="form-control flatpickr-date" placeholder="วัน/เดือน/ปี" />
+              </div>
+              <div class="col-12">
+                <label class="form-label">แนบไฟล์หลักฐาน</label>
+                <input type="file" class="form-control" />
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">ยกเลิก</button>
+            <button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="alert('เพิ่มเอกสารอ้างอิงแล้ว (โหมดจำลอง)')">บันทึก</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="signatureModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title"><i class="ri ri-quill-pen-line me-2"></i>ลงลายมือชื่ออิเล็กทรอนิกส์</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label">PIN Code ยืนยันตัวตน</label>
+              <input type="password" maxlength="6" class="form-control text-center fs-4" id="sigPin" placeholder="••••••" />
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="certifyCheck" />
+              <label class="form-check-label" for="certifyCheck">ข้าพเจ้ารับรองว่าข้อมูลและเอกสารประกอบทั้งหมดถูกต้อง</label>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">ยกเลิก</button>
+            <button type="button" class="btn btn-primary" onclick="submitSignedRequest()">ยืนยันและยื่นคำขอ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+@section PageScripts {
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.jQuery && window.jQuery.fn.select2) {
+        window.jQuery('.select2').select2({ width: '100%' });
+      }
+      document.querySelectorAll('.flatpickr-date').forEach(function (input) {
+        flatpickr(input, { dateFormat: 'd/m/Y', allowInput: true });
+      });
+    });
+
+    function showWizardStep(tabSelector) {
+      const trigger = document.querySelector(tabSelector);
+      if (!trigger || !window.bootstrap) return;
+      window.bootstrap.Tab.getOrCreateInstance(trigger).show();
+      trigger.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+
+    function submitSignedRequest() {
+      const pin = (document.getElementById('sigPin').value || '').trim();
+      if (pin.length !== 6) {
+        alert('กรุณาระบุ PIN 6 หลัก');
+        return;
+      }
+      if (!document.getElementById('certifyCheck').checked) {
+        alert('กรุณารับรองข้อมูลก่อนยื่นคำขอ');
+        return;
+      }
+      document.getElementById('requestAction').value = 'submit-signed';
+      document.getElementById('selfCertCreateForm').submit();
+    }
+  </script>
+}

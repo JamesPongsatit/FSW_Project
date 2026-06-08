@@ -1,0 +1,213 @@
+@model AspnetCoreMvcFull.Models.SelfCertificateRequestMock
+
+@{
+  Layout = null;
+  var certificateNo = Model.CertificateNo == "-" ? "SC-DOF-MOCK-00001" : Model.CertificateNo;
+}
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <title>Self Certificate - @certificateNo</title>
+  <style>
+    body {
+      margin: 0;
+      background: #eef1f5;
+      color: #1f2937;
+      font-family: "TH Sarabun New", "Leelawadee UI", Arial, sans-serif;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 18px auto;
+      padding: 18mm;
+      background: white;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, .18);
+      box-sizing: border-box;
+    }
+
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #111827;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .title {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      margin-top: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+
+    th, td {
+      border: 1px solid #374151;
+      padding: 7px 8px;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f3f4f6;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-weight: 700;
+      margin: 18px 0 8px;
+      font-size: 17px;
+    }
+
+    .qr {
+      width: 96px;
+      height: 96px;
+      border: 2px solid #111827;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      margin-left: auto;
+      text-align: center;
+    }
+
+    .signature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 32px;
+      font-size: 15px;
+    }
+
+    .sig-box {
+      border-top: 1px solid #111827;
+      padding-top: 8px;
+      text-align: center;
+    }
+
+    .muted {
+      color: #6b7280;
+    }
+
+    @@media print {
+      body { background: white; }
+      .page { margin: 0; box-shadow: none; }
+      .print-hidden { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-hidden" style="width:210mm;margin:18px auto 0;text-align:right;">
+    <button onclick="window.print()" style="padding:8px 14px;">Print / Save PDF</button>
+  </div>
+
+  <main class="page">
+    <div class="header">
+      <div class="muted">Department of Fisheries, Thailand</div>
+      <h1 class="title">หนังสือรับรองในการแจ้งแหล่งที่มาของสัตว์น้ำหรือผลิตภัณฑ์สัตว์น้ำในการส่งออก</h1>
+      <div class="subtitle">Self Certificate for Fishery Products Export</div>
+    </div>
+
+    <table>
+      <tr>
+        <th style="width:28%;">Certificate No.</th>
+        <td>@certificateNo</td>
+        <th style="width:22%;">Request No.</th>
+        <td>@Model.RequestNo</td>
+      </tr>
+      <tr>
+        <th>Source Type</th>
+        <td colspan="3">@Model.SourceTypeName</td>
+      </tr>
+      <tr>
+        <th>Exporter</th>
+        <td colspan="3">@Model.Exporter</td>
+      </tr>
+      <tr>
+        <th>Processing Plant Approval No.</th>
+        <td>@Model.FactoryApprovalNo</td>
+        <th>Destination</th>
+        <td>@Model.DestinationCountry</td>
+      </tr>
+      <tr>
+        <th>Export Date</th>
+        <td>@Model.ExportDate</td>
+        <th>Issuing Checkpoint</th>
+        <td>@Model.Checkpoint</td>
+      </tr>
+    </table>
+
+    <div class="section-title">Product Information</div>
+    <table>
+      <tr>
+        <th style="width:22%;">HS Code</th>
+        <td>@Model.HsCode</td>
+      </tr>
+      <tr>
+        <th>Fishery Product</th>
+        <td>@Model.ProductName</td>
+      </tr>
+      <tr>
+        <th>Scientific Name</th>
+        <td>@Model.ScientificName</td>
+      </tr>
+      <tr>
+        <th>Raw Material Weight</th>
+        <td>@Model.RawMaterialWeightKg.ToString("N3") KGM</td>
+      </tr>
+      <tr>
+        <th>Net Weight</th>
+        <td>@Model.NetWeightKg.ToString("N3") KGM</td>
+      </tr>
+    </table>
+
+    <div class="section-title">Traceability Declaration</div>
+    <table>
+      <tr>
+        <th style="width:30%;">Reference Documents</th>
+        <td>RMBS1 / IMD / P1 / P2 / MD / APPD / Invoice ตามประเภทแหล่งที่มาที่ระบุในคำขอ</td>
+      </tr>
+      <tr>
+        <th>Trade Measures</th>
+        <td>@(Model.HasTradeMeasureBlock ? "พบมาตรการประเทศคู่ค้าที่ต้องแก้ไขก่อนออกหนังสือ" : "ตรวจสอบแล้ว ไม่พบข้อจำกัดที่บล็อกการออกหนังสือ")</td>
+      </tr>
+      <tr>
+        <th>Sanitary Measures</th>
+        <td>@(Model.HasSanitaryWarning ? "รอตรวจเอกสารสุขอนามัยเพิ่มเติม" : "ผ่านการตรวจมาตรการสุขอนามัยในโหมดจำลอง")</td>
+      </tr>
+    </table>
+
+    <p>
+      This certificate is generated from prototype mock data for TOR demonstration only.
+      The production system shall issue PDF/A-3, maintain audit logs, verify traceability references, and cut source document weight after approval.
+    </p>
+
+    <div class="qr">
+      QR Verify<br />
+      @certificateNo
+    </div>
+
+    <div class="signature">
+      <div class="sig-box">
+        Authorized Applicant Signature<br />
+        <span class="muted">@Model.AuthorizedPerson</span>
+      </div>
+      <div class="sig-box">
+        Officer Approval<br />
+        <span class="muted">Department of Fisheries</span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

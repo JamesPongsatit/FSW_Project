@@ -544,6 +544,14 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUFNEZWNsYXJhdGlvblxTZWxlY3RUeXBlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/INNO-Dev03/OneDrive/Desktop/Project/FSW_Project/FSW_Project/Views/SelfCertificate/ChangeRequest.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VsZkNlcnRpZmljYXRlXENoYW5nZVJlcXVlc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/INNO-Dev03/OneDrive/Desktop/Project/FSW_Project/FSW_Project/Views/SelfCertificate/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VsZkNlcnRpZmljYXRlXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/INNO-Dev03/OneDrive/Desktop/Project/FSW_Project/FSW_Project/Views/SelfCertificate/CreateAquaculture.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VsZkNlcnRpZmljYXRlXENyZWF0ZUFxdWFjdWx0dXJlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
@@ -562,6 +570,18 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/INNO-Dev03/OneDrive/Desktop/Project/FSW_Project/FSW_Project/Views/SelfCertificate/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VsZkNlcnRpZmljYXRlXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/INNO-Dev03/OneDrive/Desktop/Project/FSW_Project/FSW_Project/Views/SelfCertificate/OfficerReview.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VsZkNlcnRpZmljYXRlXE9mZmljZXJSZXZpZXcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/INNO-Dev03/OneDrive/Desktop/Project/FSW_Project/FSW_Project/Views/SelfCertificate/PreviewPdf.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VsZkNlcnRpZmljYXRlXFByZXZpZXdQZGYuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/INNO-Dev03/OneDrive/Desktop/Project/FSW_Project/FSW_Project/Views/SelfCertificate/RequestMonitor.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VsZkNlcnRpZmljYXRlXFJlcXVlc3RNb25pdG9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/INNO-Dev03/OneDrive/Desktop/Project/FSW_Project/FSW_Project/Views/SelfCertificate/SelectType.cshtml]

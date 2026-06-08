@@ -1,651 +1,282 @@
+@model AspnetCoreMvcFull.Models.SelfCertificateListViewModel
+
 @{
-	ViewData["Title"] = "รายการหนังสือรับรองตนเอง";
-
-	var certificates = new[]
-	{
-		new
-		{
-			RowNo = 1,
-			CertificateCategoryKey = "rawmaterial",
-			CertificateCategoryName = "หนังสือรับรองตนเองวัตถุดิบ",
-			SelfCertificateNo = "SC-2026-0001",
-			ReferenceRequestNo = "RMBS1-PS-660401",
-			Country = "ญี่ปุ่น",
-			FisheryProducts = "FROZEN TUNA LOIN",
-			Establishment = "บริษัท อินโนเวชั่นส์ โซลูชั่น แอนด์ เซอร์วิส จำกัด",
-			IssuedAt = new DateTime(2026, 4, 18, 9, 14, 22),
-			StatusText = "ส่งคำขอแล้ว",
-			StatusClass = "bg-label-success",
-			IsSigned = true,
-			DetailUrl = "#",
-			RmbsUrl = "#",
-			P1Url = "#",
-			P2Url = "#",
-			AllowDownload = true,
-			AllowPrint = true
-		},
-		new
-		{
-			RowNo = 2,
-			CertificateCategoryKey = "product",
-			CertificateCategoryName = "หนังสือรับรองตนเองผลิตภัณฑ์",
-			SelfCertificateNo = "SC-2026-0002",
-			ReferenceRequestNo = "RMBS2-EX-660197",
-			Country = "ฝรั่งเศส",
-			FisheryProducts = "TUNA CHUNK IN BRINE",
-			Establishment = "บริษัท อินโนเวชั่นส์ โซลูชั่น แอนด์ เซอร์วิส จำกัด",
-			IssuedAt = new DateTime(2026, 4, 19, 14, 30, 10),
-			StatusText = "ร่างคำขอ",
-			StatusClass = "bg-label-secondary",
-			IsSigned = false,
-			DetailUrl = "#",
-			RmbsUrl = "#",
-			P1Url = "#",
-			P2Url = "#",
-			AllowDownload = false,
-			AllowPrint = false
-		},
-		new
-		{
-			RowNo = 3,
-			CertificateCategoryKey = "rawmaterial",
-			CertificateCategoryName = "หนังสือรับรองตนเองวัตถุดิบ",
-			SelfCertificateNo = "SC-2026-0003",
-			ReferenceRequestNo = "RMBS1-PS-660425",
-			Country = "สหรัฐอเมริกา",
-			FisheryProducts = "YELLOWFIN TUNA STEAK",
-			Establishment = "บริษัท อินโนเวชั่นส์ โซลูชั่น แอนด์ เซอร์วิส จำกัด",
-			IssuedAt = new DateTime(2026, 4, 20, 10, 5, 0),
-			StatusText = "ส่งคำขอแล้ว",
-			StatusClass = "bg-label-success",
-			IsSigned = true,
-			DetailUrl = "#",
-			RmbsUrl = "#",
-			P1Url = "#",
-			P2Url = "#",
-			AllowDownload = true,
-			AllowPrint = true
-		},
-		new
-		{
-			RowNo = 4,
-			CertificateCategoryKey = "product",
-			CertificateCategoryName = "หนังสือรับรองตนเองผลิตภัณฑ์",
-			SelfCertificateNo = "SC-2026-0004",
-			ReferenceRequestNo = "P1P2-TR-660055",
-			Country = "เกาหลีใต้",
-			FisheryProducts = "SMOKED TUNA FLAKES",
-			Establishment = "บริษัท อินโนเวชั่นส์ โซลูชั่น แอนด์ เซอร์วิส จำกัด",
-			IssuedAt = new DateTime(2026, 4, 20, 11, 45, 30),
-			StatusText = "ร่างคำขอ",
-			StatusClass = "bg-label-secondary",
-			IsSigned = false,
-			DetailUrl = "#",
-			RmbsUrl = "#",
-			P1Url = "#",
-			P2Url = "#",
-			AllowDownload = false,
-			AllowPrint = false
-		},
-		new
-		{
-			RowNo = 5,
-			CertificateCategoryKey = "rawmaterial",
-			CertificateCategoryName = "หนังสือรับรองตนเองวัตถุดิบ",
-			SelfCertificateNo = "SC-2026-0005",
-			ReferenceRequestNo = "RMBS1-PS-660518",
-			Country = "อิตาลี",
-			FisheryProducts = "FROZEN SKIPJACK",
-			Establishment = "บริษัท อินโนเวชั่นส์ โซลูชั่น แอนด์ เซอร์วิส จำกัด",
-			IssuedAt = new DateTime(2026, 4, 21, 8, 20, 12),
-			StatusText = "ส่งคำขอแล้ว",
-			StatusClass = "bg-label-success",
-			IsSigned = true,
-			DetailUrl = "#",
-			RmbsUrl = "#",
-			P1Url = "#",
-			P2Url = "#",
-			AllowDownload = true,
-			AllowPrint = true
-		},
-		new
-		{
-			RowNo = 6,
-			CertificateCategoryKey = "product",
-			CertificateCategoryName = "หนังสือรับรองตนเองผลิตภัณฑ์",
-			SelfCertificateNo = "SC-2026-0006",
-			ReferenceRequestNo = "RMBS2-EX-660239",
-			Country = "เนเธอร์แลนด์",
-			FisheryProducts = "CANNED TUNA IN OIL",
-			Establishment = "บริษัท อินโนเวชั่นส์ โซลูชั่น แอนด์ เซอร์วิส จำกัด",
-			IssuedAt = new DateTime(2026, 4, 21, 13, 9, 47),
-			StatusText = "ร่างคำขอ",
-			StatusClass = "bg-label-secondary",
-			IsSigned = false,
-			DetailUrl = "#",
-			RmbsUrl = "#",
-			P1Url = "#",
-			P2Url = "#",
-			AllowDownload = false,
-			AllowPrint = false
-		},
-		new
-		{
-			RowNo = 7,
-			CertificateCategoryKey = "rawmaterial",
-			CertificateCategoryName = "หนังสือรับรองตนเองวัตถุดิบ",
-			SelfCertificateNo = "SC-2026-0007",
-			ReferenceRequestNo = "RMBS1-PS-660602",
-			Country = "เยอรมนี",
-			FisheryProducts = "WHOLE ROUND TUNA",
-			Establishment = "บริษัท อินโนเวชั่นส์ โซลูชั่น แอนด์ เซอร์วิส จำกัด",
-			IssuedAt = new DateTime(2026, 4, 22, 9, 55, 18),
-			StatusText = "ส่งคำขอแล้ว",
-			StatusClass = "bg-label-success",
-			IsSigned = true,
-			DetailUrl = "#",
-			RmbsUrl = "#",
-			P1Url = "#",
-			P2Url = "#",
-			AllowDownload = true,
-			AllowPrint = true
-		},
-		new
-		{
-			RowNo = 8,
-			CertificateCategoryKey = "product",
-			CertificateCategoryName = "หนังสือรับรองตนเองผลิตภัณฑ์",
-			SelfCertificateNo = "SC-2026-0008",
-			ReferenceRequestNo = "P1P2-TR-660087",
-			Country = "สเปน",
-			FisheryProducts = "TUNA SALAD MIX",
-			Establishment = "บริษัท อินโนเวชั่นส์ โซลูชั่น แอนด์ เซอร์วิส จำกัด",
-			IssuedAt = new DateTime(2026, 4, 22, 14, 30, 5),
-			StatusText = "ร่างคำขอ",
-			StatusClass = "bg-label-secondary",
-			IsSigned = false,
-			DetailUrl = "#",
-			RmbsUrl = "#",
-			P1Url = "#",
-			P2Url = "#",
-			AllowDownload = false,
-			AllowPrint = false
-		},
-		new
-		{
-			RowNo = 9,
-			CertificateCategoryKey = "rawmaterial",
-			CertificateCategoryName = "หนังสือรับรองตนเองวัตถุดิบ",
-			SelfCertificateNo = "SC-2026-0009",
-			ReferenceRequestNo = "RMBS1-PS-660645",
-			Country = "แคนาดา",
-			FisheryProducts = "TUNA FILLET",
-			Establishment = "บริษัท อินโนเวชั่นส์ โซลูชั่น แอนด์ เซอร์วิส จำกัด",
-			IssuedAt = new DateTime(2026, 4, 23, 7, 42, 33),
-			StatusText = "ส่งคำขอแล้ว",
-			StatusClass = "bg-label-success",
-			IsSigned = true,
-			DetailUrl = "#",
-			RmbsUrl = "#",
-			P1Url = "#",
-			P2Url = "#",
-			AllowDownload = true,
-			AllowPrint = true
-		},
-		new
-		{
-			RowNo = 10,
-			CertificateCategoryKey = "product",
-			CertificateCategoryName = "หนังสือรับรองตนเองผลิตภัณฑ์",
-			SelfCertificateNo = "SC-2026-0010",
-			ReferenceRequestNo = "RMBS2-EX-660310",
-			Country = "ออสเตรเลีย",
-			FisheryProducts = "SLICE TUNA",
-			Establishment = "บริษัท อินโนเวชั่นส์ โซลูชั่น แอนด์ เซอร์วิส จำกัด",
-			IssuedAt = new DateTime(2026, 4, 23, 15, 11, 26),
-			StatusText = "ร่างคำขอ",
-			StatusClass = "bg-label-secondary",
-			IsSigned = false,
-			DetailUrl = "#",
-			RmbsUrl = "#",
-			P1Url = "#",
-			P2Url = "#",
-			AllowDownload = false,
-			AllowPrint = false
-		},
-		new
-		{
-			RowNo = 11,
-			CertificateCategoryKey = "rawmaterial",
-			CertificateCategoryName = "หนังสือรับรองตนเองวัตถุดิบ",
-			SelfCertificateNo = "SC-2026-0011",
-			ReferenceRequestNo = "RMBS1-PS-660702",
-			Country = "นิวซีแลนด์",
-			FisheryProducts = "FROZEN TUNA CUBE",
-			Establishment = "บริษัท อินโนเวชั่นส์ โซลูชั่น แอนด์ เซอร์วิส จำกัด",
-			IssuedAt = new DateTime(2026, 4, 24, 10, 0, 0),
-			StatusText = "ส่งคำขอแล้ว",
-			StatusClass = "bg-label-success",
-			IsSigned = true,
-			DetailUrl = "#",
-			RmbsUrl = "#",
-			P1Url = "#",
-			P2Url = "#",
-			AllowDownload = true,
-			AllowPrint = true
-		}
-	};
-
-	var issuedCount = certificates.Count(r => r.StatusText == "ส่งคำขอแล้ว");
-	var totalCertificateCount = certificates.Length;
-	var rawMaterialCount = certificates.Count(r => r.CertificateCategoryKey == "rawmaterial");
-	var productCount = certificates.Count(r => r.CertificateCategoryKey == "product");
-}
-
-@section VendorStyles {
-	<link rel="stylesheet" href="~/vendor/libs/flatpickr/flatpickr.css" />
+  ViewData["Title"] = "ระบบหนังสือรับรองการแจ้งแหล่งที่มา";
 }
 
 @section PageStyles {
-	<style>
-		.request-table-compact {
-			font-size: 0.78rem;
-		}
+  <style>
+    .self-cert-page .metric-card {
+      min-height: 112px;
+    }
 
-		.request-table-compact th,
-		.request-table-compact td {
-			padding: 0.45rem 0.5rem;
-			vertical-align: middle;
-			line-height: 1.3;
-		}
+    .self-cert-page .workflow-step {
+      border-left: 3px solid var(--bs-primary);
+      padding-left: 1rem;
+      min-height: 64px;
+    }
 
-		.request-table-compact th,
-		.request-table-compact td {
-			white-space: normal;
-			word-break: break-word;
-		}
+    .self-cert-page .table th,
+    .self-cert-page .table td {
+      vertical-align: middle;
+    }
 
-		.request-table-compact thead th {
-			white-space: normal;
-			word-break: keep-all;
-			overflow-wrap: normal;
-		}
-
-		.request-table-compact .badge {
-			font-size: 0.68rem;
-		}
-
-		.request-table-compact .btn.btn-sm {
-			--bs-btn-padding-y: 0.14rem;
-			--bs-btn-padding-x: 0.3rem;
-		}
-
-		.request-table-compact .btn-icon {
-			width: 1.65rem;
-			height: 1.65rem;
-		}
-
-		.request-table-compact .signature-indicator {
-			font-size: 0.68rem;
-		}
-
-		.request-table-compact .signature-indicator .badge {
-			width: 1.2rem;
-			height: 1.2rem;
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			padding: 0;
-		}
-
-		.request-table-compact .signature-indicator i {
-			font-size: 0.72rem;
-		}
-
-		.filter-action-buttons .btn-square {
-			width: 48px;
-			height: 48px;
-			padding: 0;
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-		}
-    
-		.reference-link-badge {
-			text-decoration: none;
-		}
-	</style>
+    .self-cert-page .action-cell .btn-icon {
+      width: 2rem;
+      height: 2rem;
+    }
+  </style>
 }
 
-@section VendorScripts {
-	<script src="~/vendor/libs/flatpickr/flatpickr.js"></script>
-}
+<div class="self-cert-page">
+  @if (TempData["SuccessMessage"] is string message)
+  {
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <i class="ri ri-checkbox-circle-line me-1"></i>@message
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  }
+
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div>
+      <h4 class="mb-1">หนังสือรับรองการแจ้งแหล่งที่มาของสัตว์น้ำหรือผลิตภัณฑ์สัตว์น้ำ</h4>
+      <p class="text-muted mb-0">Self Certificate prototype สำหรับยื่น TOR: ร่างคำขอ, ลงนาม, ติดตาม, ตรวจสอบ, ออก PDF/A-3, ตัดน้ำหนัก และ Export</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-primary" asp-controller="SelfCertificate" asp-action="SelectType">
+        <i class="ri ri-add-line me-1"></i>เขียนคำขอใหม่
+      </a>
+      <a class="btn btn-outline-info" asp-controller="SelfCertificate" asp-action="OfficerReview">
+        <i class="ri ri-user-search-line me-1"></i>หน้าจอเจ้าหน้าที่
+      </a>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-4">
+    @foreach (var kpi in Model.Kpis)
+    {
+      <div class="col-sm-6 col-xl-3">
+        <div class="card metric-card">
+          <div class="card-body d-flex align-items-center justify-content-between">
+            <div>
+              <div class="text-muted small mb-1">@kpi.Title</div>
+              <h4 class="mb-1">@kpi.Value</h4>
+              <div class="small text-muted">@kpi.Caption</div>
+            </div>
+            <span class="badge bg-label-@kpi.Tone rounded-circle p-3">
+              <i class="ri @kpi.Icon fs-4"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-xl-8">
+      <div class="card h-100">
+        <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div>
+            <h5 class="mb-1">รายการคำขอและหนังสือรับรอง</h5>
+            <p class="text-muted small mb-0">ค้นหาได้จากประเภท เลขคำขอ สถานประกอบการ หมายเลขโรงงาน สินค้า ประเทศปลายทาง วันที่ยื่น เลขรับคำขอ และสถานะ</p>
+          </div>
+          <button type="button" class="btn btn-outline-success btn-sm" onclick="exportSelfCertTable()">
+            <i class="ri ri-file-excel-2-line me-1"></i>Export Excel
+          </button>
+        </div>
+        <div class="card-body border-bottom">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+              <label class="form-label small">ประเภทหนังสือรับรอง</label>
+              <select class="form-select form-select-sm" id="filterType">
+                <option value="">ทั้งหมด</option>
+                @foreach (var type in Model.SourceTypes)
+                {
+                  <option value="@type.Key">@type.Title</option>
+                }
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small">เลขคำขอ/หนังสือรับรอง</label>
+              <input class="form-control form-control-sm" id="filterText" placeholder="เช่น SC-IMP หรือ SC-DOF" />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small">สถานะ</label>
+              <select class="form-select form-select-sm" id="filterStatus">
+                <option value="">ทั้งหมด</option>
+                <option value="draft">ร่างคำขอ</option>
+                <option value="submitted">ยื่นคำขอแล้ว</option>
+                <option value="reviewing">เจ้าหน้าที่ตรวจสอบ</option>
+                <option value="need-correction">แจ้งแก้ไข</option>
+                <option value="approved">ออกหนังสือแล้ว</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-primary btn-sm w-100" id="btnFilter">
+                  <i class="ri ri-search-line me-1"></i>ค้นหา
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="btnReset" title="ล้างเงื่อนไข">
+                  <i class="ri ri-refresh-line"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover mb-0 small" id="selfCertTable">
+            <thead class="table-light text-center">
+              <tr>
+                <th>#</th>
+                <th>ประเภท</th>
+                <th>เลขคำขอ</th>
+                <th>เลขรับคำขอ</th>
+                <th>สินค้า</th>
+                <th>ประเทศ</th>
+                <th>น้ำหนักสุทธิ</th>
+                <th>สถานะ</th>
+                <th>ตรวจสอบ</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @{
+                var rowNo = 1;
+              }
+              @foreach (var item in Model.Requests)
+              {
+                <tr data-type="@item.SourceTypeKey" data-status="@item.StatusKey" data-search="@($"{item.RequestNo} {item.CertificateNo} {item.ProductName} {item.Exporter} {item.FactoryApprovalNo}".ToLowerInvariant())">
+                  <td class="text-center text-muted">@rowNo</td>
+                  <td>
+                    <div class="fw-semibold">@item.SourceTypeName</div>
+                    <div class="text-muted small">โรงงาน @item.FactoryApprovalNo</div>
+                  </td>
+                  <td>
+                    <a class="fw-semibold" asp-controller="SelfCertificate" asp-action="RequestMonitor" asp-route-requestNo="@item.RequestNo">@item.RequestNo</a>
+                    <div class="text-muted small">หนังสือ: @item.CertificateNo</div>
+                  </td>
+                  <td>@item.ReceiveNo</td>
+                  <td>
+                    <div>@item.ProductName</div>
+                    <div class="text-muted small">@item.ScientificName / HS @item.HsCode</div>
+                  </td>
+                  <td>@item.DestinationCountry</td>
+                  <td class="text-end">@item.NetWeightKg.ToString("N3") กก.</td>
+                  <td class="text-center">
+                    <span class="badge bg-label-@item.StatusTone">@item.StatusText</span>
+                    <div class="small mt-1 @(item.IsSigned ? "text-success" : "text-danger")">
+                      <i class="ri @(item.IsSigned ? "ri-check-line" : "ri-close-line")"></i>
+                      @(item.IsSigned ? "ลงนามแล้ว" : "ยังไม่ลงนาม")
+                    </div>
+                  </td>
+                  <td>
+                    <div class="d-flex flex-column gap-1">
+                      <span class="badge bg-label-@(item.HasTradeMeasureBlock ? "danger" : "success")">
+                        @(item.HasTradeMeasureBlock ? "ติดมาตรการคู่ค้า" : "มาตรการคู่ค้าผ่าน")
+                      </span>
+                      <span class="badge bg-label-@(item.HasSanitaryWarning ? "warning" : "success")">
+                        @(item.HasSanitaryWarning ? "รอตรวจสุขอนามัย" : "สุขอนามัยผ่าน")
+                      </span>
+                    </div>
+                  </td>
+                  <td class="action-cell text-center">
+                    <div class="d-flex flex-wrap gap-1 justify-content-center">
+                      <a class="btn btn-sm btn-icon btn-outline-info" title="ติดตามสถานะ" asp-controller="SelfCertificate" asp-action="RequestMonitor" asp-route-requestNo="@item.RequestNo">
+                        <i class="ri ri-route-line"></i>
+                      </a>
+                      <a class="btn btn-sm btn-icon btn-outline-warning" title="ขอเปลี่ยนแปลง" asp-controller="SelfCertificate" asp-action="Amendment" asp-route-requestNo="@item.RequestNo">
+                        <i class="ri ri-edit-2-line"></i>
+                      </a>
+                      <a class="btn btn-sm btn-icon btn-outline-danger" title="ยกเลิกหนังสือ" asp-controller="SelfCertificate" asp-action="CancelCertificate" asp-route-requestNo="@item.RequestNo">
+                        <i class="ri ri-close-circle-line"></i>
+                      </a>
+                      <a class="btn btn-sm btn-icon btn-outline-success" title="ดู PDF/A-3" target="_blank" asp-controller="SelfCertificate" asp-action="PreviewPdf" asp-route-requestNo="@item.RequestNo">
+                        <i class="ri ri-file-pdf-2-line"></i>
+                      </a>
+                      <a class="btn btn-sm btn-icon btn-outline-secondary" title="คืนน้ำหนัก" asp-controller="SelfCertificate" asp-action="ReturnWeight" asp-route-requestNo="@item.RequestNo">
+                        <i class="ri ri-refund-2-line"></i>
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+                rowNo++;
+              }
+              <tr id="emptyRow" class="d-none">
+                <td colspan="10" class="text-center text-muted py-4">ไม่พบข้อมูลตามเงื่อนไขที่ค้นหา</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-4">
+      <div class="card h-100">
+        <div class="card-header">
+          <h5 class="mb-1">Workflow ที่ระบบต้องสาธิตได้</h5>
+          <p class="text-muted small mb-0">ลำดับนี้ครอบคลุมคู่มือระบบเก่าและ TOR</p>
+        </div>
+        <div class="card-body">
+          <div class="workflow-step mb-3">
+            <div class="fw-semibold">1. เลือกประเภทแหล่งที่มา</div>
+            <div class="text-muted small">นำเข้า, เพาะเลี้ยง, ซื้อขายในประเทศ, เรือประมงไทย, น้ำจืด</div>
+          </div>
+          <div class="workflow-step mb-3">
+            <div class="fw-semibold">2. กรอกคำขอและอ้างอิงเอกสาร</div>
+            <div class="text-muted small">RMBS1/IMD/MD/FMD/APPD/AFPD/Receipt/Invoice/MCPD</div>
+          </div>
+          <div class="workflow-step mb-3">
+            <div class="fw-semibold">3. ตรวจลิงก์และมาตรการ</div>
+            <div class="text-muted small">ตรวจ RMBS2/P2, quota, ประเทศคู่ค้า, สุขอนามัย</div>
+          </div>
+          <div class="workflow-step mb-3">
+            <div class="fw-semibold">4. ลงนามและยื่นคำขอ</div>
+            <div class="text-muted small">จำลอง PIN และคำรับรองข้อมูลของผู้มีอำนาจ</div>
+          </div>
+          <div class="workflow-step mb-3">
+            <div class="fw-semibold">5. เจ้าหน้าที่อนุมัติ</div>
+            <div class="text-muted small">ออก PDF/A-3, ตัดน้ำหนัก, บันทึกประวัติ, export Excel</div>
+          </div>
+          <div class="workflow-step">
+            <div class="fw-semibold">6. หลังออกหนังสือ</div>
+            <div class="text-muted small">เปลี่ยนแปลง, ยกเลิก, คืนน้ำหนักบางส่วน/ทั้งหมด</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 @section PageScripts {
-	<script>
-		document.addEventListener('DOMContentLoaded', function () {
-			var fromInput = document.getElementById('filterIssueDateFrom');
-			var toInput = document.getElementById('filterIssueDateTo');
+  <script>
+    function applySelfCertFilter() {
+      const type = document.getElementById('filterType').value;
+      const status = document.getElementById('filterStatus').value;
+      const text = (document.getElementById('filterText').value || '').trim().toLowerCase();
+      let visible = 0;
 
-			if (fromInput) {
-				flatpickr(fromInput, {
-					dateFormat: 'd/m/Y',
-					allowInput: true
-				});
-			}
+      document.querySelectorAll('#selfCertTable tbody tr[data-type]').forEach(row => {
+        const okType = !type || row.dataset.type === type;
+        const okStatus = !status || row.dataset.status === status;
+        const okText = !text || row.dataset.search.includes(text);
+        const show = okType && okStatus && okText;
+        row.classList.toggle('d-none', !show);
+        if (show) visible++;
+      });
 
-			if (toInput) {
-				flatpickr(toInput, {
-					dateFormat: 'd/m/Y',
-					allowInput: true
-				});
-			}
+      document.getElementById('emptyRow').classList.toggle('d-none', visible > 0);
+    }
 
-			if (window.bootstrap && bootstrap.Tooltip) {
-				document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (element) {
-					new bootstrap.Tooltip(element);
-				});
-			}
+    function exportSelfCertTable() {
+      alert('Export Excel รายการคำขอ หนังสือรับรอง RMBS2/P2 RMBS1/P1 IMD และข้อมูลการตัดน้ำหนัก (โหมดจำลอง)');
+    }
 
-			function parseDateInput(value, endOfDay) {
-				if (!value) {
-					return null;
-				}
-
-				var parts = value.split('/');
-				if (parts.length !== 3) {
-					return null;
-				}
-
-				var day = parseInt(parts[0], 10);
-				var month = parseInt(parts[1], 10) - 1;
-				var year = parseInt(parts[2], 10);
-				var hours = endOfDay ? 23 : 0;
-				var minutes = endOfDay ? 59 : 0;
-				var seconds = endOfDay ? 59 : 0;
-				var parsed = new Date(year, month, day, hours, minutes, seconds);
-
-				return Number.isNaN(parsed.getTime()) ? null : parsed;
-			}
-
-			function filterRows() {
-				var certificateType = (document.getElementById('filterCertificateType').value || '').trim();
-				var fromDate = parseDateInput(document.getElementById('filterIssueDateFrom').value, false);
-				var toDate = parseDateInput(document.getElementById('filterIssueDateTo').value, true);
-				var rows = document.querySelectorAll('#selfCertificateTableBody tr[data-certificate-type]');
-				var visibleCount = 0;
-
-				rows.forEach(function (row) {
-					var rowCertificateType = row.dataset.certificateType || '';
-					var rowIssueDate = new Date(row.dataset.issueDate || '');
-					var typeMatch = !certificateType || rowCertificateType === certificateType;
-					var fromMatch = !fromDate || rowIssueDate >= fromDate;
-					var toMatch = !toDate || rowIssueDate <= toDate;
-					var isVisible = typeMatch && fromMatch && toMatch;
-
-					row.classList.toggle('d-none', !isVisible);
-					if (isVisible) {
-						visibleCount += 1;
-					}
-				});
-
-				document.getElementById('selfCertificateTableEmpty').classList.toggle('d-none', visibleCount !== 0);
-			}
-
-			document.getElementById('btnSearchCertificates').addEventListener('click', filterRows);
-			document.getElementById('filterCertificateType').addEventListener('change', filterRows);
-			document.getElementById('filterIssueDateFrom').addEventListener('change', filterRows);
-			document.getElementById('filterIssueDateTo').addEventListener('change', filterRows);
-			document.querySelectorAll('#filterCertificateType, #filterIssueDateFrom, #filterIssueDateTo').forEach(function (element) {
-				element.addEventListener('keydown', function (event) {
-					if (event.key === 'Enter') {
-						event.preventDefault();
-						filterRows();
-					}
-				});
-			});
-			document.getElementById('btnResetCertificates').addEventListener('click', function () {
-				document.getElementById('filterCertificateType').value = '';
-				document.getElementById('filterIssueDateFrom').value = '';
-				document.getElementById('filterIssueDateTo').value = '';
-				filterRows();
-			});
-		});
-	</script>
+    document.getElementById('btnFilter').addEventListener('click', applySelfCertFilter);
+    document.getElementById('btnReset').addEventListener('click', function () {
+      document.getElementById('filterType').value = '';
+      document.getElementById('filterStatus').value = '';
+      document.getElementById('filterText').value = '';
+      applySelfCertFilter();
+    });
+  </script>
 }
-
-@* ************** Content ************** *@
-<h4 class="mb-1">กำหนดบังคับแนบเอกสารประกอบการแจ้ง(ผู้ดูแลระบบ)</h4>
-<p class="mb-1">รายการหนังสือรับรองตนเองสำหรับตรวจสอบสถานะและเอกสารอ้างอิง RMBS/P1/P2</p>
-
-<!-- Breadcrumb -->
-<nav aria-label="breadcrumb" class="mb-6">
-	<ol class="breadcrumb breadcrumb-style1" style="--bs-breadcrumb-divider: '>'; font-size: 0.75rem;">
-		<li class="breadcrumb-item">
-			<a href="@(Url.Action("Index", "SelfCertificate") ?? "#")"
-				 class="text-primary fw-semibold">รายการหนังสือรับรองตนเอง</a>
-		</li>
-	</ol>
-</nav>
-
-<div class="row mb-6 g-6">
-	<div class="col-sm-6 col-xl-3">
-		<div class="card">
-			<div class="card-body">
-				<div class="d-flex align-items-center justify-content-between">
-					<div class="content-left">
-						<h5 id="summaryCard1Value" class="mb-1">@totalCertificateCount</h5>
-						<small id="summaryCard1Label">หนังสือทั้งหมด</small>
-					</div>
-					<span id="summaryCard1Badge" class="badge bg-label-primary rounded-circle p-2">
-						<i id="summaryCard1Icon" class="icon-base ri ri-file-list-3-line icon-24px"></i>
-					</span>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="col-sm-6 col-xl-3">
-		<div class="card">
-			<div class="card-body">
-				<div class="d-flex align-items-center justify-content-between">
-					<div class="content-left">
-						<h5 id="summaryCard2Value" class="mb-1">@rawMaterialCount</h5>
-						<small id="summaryCard2Label">หนังสือรับรองตนเองวัตถุดิบ</small>
-					</div>
-					<span id="summaryCard2Badge" class="badge bg-label-info rounded-circle p-2">
-						<i id="summaryCard2Icon" class="icon-base ri ri-seedling-line icon-24px"></i>
-					</span>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="col-sm-6 col-xl-3">
-		<div class="card">
-			<div class="card-body">
-				<div class="d-flex align-items-center justify-content-between">
-					<div class="content-left">
-						<h5 id="summaryCard3Value" class="mb-1">@productCount</h5>
-						<small id="summaryCard3Label">หนังสือรับรองตนเองผลิตภัณฑ์</small>
-					</div>
-					<span id="summaryCard3Badge" class="badge bg-label-warning rounded-circle p-2">
-						<i id="summaryCard3Icon" class="icon-base ri ri-box-3-line icon-24px"></i>
-					</span>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="col-sm-6 col-xl-3">
-		<div class="card">
-			<div class="card-body">
-				<div class="d-flex align-items-center justify-content-between">
-					<div class="content-left">
-						<h5 id="summaryCard4Value" class="mb-1">@issuedCount</h5>
-						<small id="summaryCard4Label">ออกหนังสือแล้ว</small>
-					</div>
-					<span id="summaryCard4Badge" class="badge bg-label-success rounded-circle p-2">
-						<i id="summaryCard4Icon" class="icon-base ri ri-check-double-line icon-24px"></i>
-					</span>
-				</div>
-			</div>
-		</div>
-	</div>
-</div>
-
-<div class="card mb-4">
-	<div class="card-header d-flex align-items-center justify-content-between flex-wrap gap-3">
-		<div>
-			<h5 class="card-title mb-1">ค้นหารายการหนังสือรับรองตนเอง</h5>
-			<p class="text-muted small mb-0">ค้นหาตามประเภทหนังสือและช่วงวันที่ออกหนังสือ</p>
-		</div>
-	</div>
-	<div class="card-body">
-		<div class="row g-3 align-items-end">
-			<div class="col-md-4 col-lg-3">
-				<label for="filterCertificateType" class="form-label">ประเภทหนังสือ</label>
-				<select id="filterCertificateType" class="form-select">
-					<option value="">ทั้งหมด</option>
-					<option value="rawmaterial">หนังสือรับรองตนเองวัตถุดิบ</option>
-					<option value="product">หนังสือรับรองตนเองผลิตภัณฑ์</option>
-				</select>
-			</div>
-			<div class="col-md-3 col-lg-3">
-				<label for="filterIssueDateFrom" class="form-label">วันที่ออกหนังสือ</label>
-				<input type="text" id="filterIssueDateFrom" class="form-control" placeholder="วว/ดด/ปปปป" />
-			</div>
-			<div class="col-md-3 col-lg-3">
-				<label for="filterIssueDateTo" class="form-label">ถึงวันที่</label>
-				<input type="text" id="filterIssueDateTo" class="form-control" placeholder="วว/ดด/ปปปป" />
-			</div>
-			<div class="col-md-2 col-lg-3">
-				<div class="d-flex gap-2 filter-action-buttons">
-					<button type="button" id="btnSearchCertificates" class="btn btn-outline-primary btn-square" title="ค้นหา">
-						<i class="ri ri-search-line"></i>
-					</button>
-					<button type="button" id="btnResetCertificates" class="btn btn-outline-secondary btn-square"
-									title="ล้างเงื่อนไข">
-						<i class="ri ri-refresh-line"></i>
-					</button>
-				</div>
-			</div>
-		</div>
-	</div>
-</div>
-
-<div class="card">
-	<div class="card-header d-flex align-items-center justify-content-between flex-wrap gap-2">
-		<div>
-			<h5 class="card-title mb-1">รายการหนังสือรับรองตนเอง</h5>
-			<p class="text-muted small mb-0">แสดงข้อมูลเลขที่หนังสือ ประเทศปลายทาง สถานะ และเอกสารอ้างอิง</p>
-		</div>
-		<div class="d-flex align-items-center gap-2">
-			<a href="@(Url.Action("SelectType", "SelfCertificate") ?? "#")" class="btn btn-primary btn-sm">
-				<i class="ri ri-add-line me-1"></i> เพิ่มคำขอ
-			</a>
-		</div>
-	</div>
-	<div class="table-responsive p-1">
-		<table class="table table-bordered align-middle mb-0 request-table-compact">
-			<thead class="text-center">
-				<tr>
-					<th style="width: 56px;">#</th>
-					<th>ประเภทหนังสือ</th>
-					<th>เลขที่หนังสือรับรองตนเอง</th>
-					<th>เลขอ้างอิงคำขอ</th>
-					<th>Country</th>
-					<th>Fishery Products</th>
-					<th>ผู้ประกอบการโรงงาน</th>
-					<th>วันที่ออกหนังสือ</th>
-					<th>สถานะ</th>
-					<th>เอกสารอ้างอิง</th>
-					<th></th>
-				</tr>
-			</thead>
-			<tbody id="selfCertificateTableBody">
-				@foreach (var certificate in certificates)
-				{
-					<tr data-certificate-type="@certificate.CertificateCategoryKey"
-							data-issue-date="@certificate.IssuedAt.ToString("yyyy-MM-ddTHH:mm:ss")">
-						<td class="text-center text-muted">@certificate.RowNo</td>
-						<td>
-							<a href="@certificate.DetailUrl"
-								 class="fw-semibold text-primary d-inline-block">@certificate.CertificateCategoryName</a>
-							<div class="signature-indicator d-flex align-items-center gap-1 mt-1 text-muted">
-								@if (certificate.IsSigned)
-								{
-									<span class="badge rounded-circle bg-label-success">
-										<i class="ri ri-check-line"></i>
-									</span>
-									<span>ลงลายมือชื่ออิเล็กทรอนิกส์แล้ว</span>
-								}
-								else
-								{
-									<span class="badge rounded-circle bg-label-danger">
-										<i class="ri ri-close-line"></i>
-									</span>
-									<span>ยังไม่ได้ลงลายมือชื่ออิเล็กทรอนิกส์</span>
-								}
-							</div>
-						</td>
-						<td>@certificate.SelfCertificateNo</td>
-						<td>@certificate.ReferenceRequestNo</td>
-						<td>@certificate.Country</td>
-						<td>@certificate.FisheryProducts</td>
-						<td>@certificate.Establishment</td>
-						<td>@certificate.IssuedAt.ToString("dd/MM/yyyy HH:mm:ss")</td>
-						<td class="text-center">
-							<span class="badge rounded-pill @certificate.StatusClass">@certificate.StatusText</span>
-						</td>
-						<td>
-							<div class="d-flex flex-wrap gap-1 justify-content-center">
-								<a href="@certificate.RmbsUrl" class="badge bg-label-info reference-link-badge">RMBS</a>
-								<a href="@certificate.P1Url" class="badge bg-label-primary reference-link-badge">P1</a>
-								<a href="@certificate.P2Url" class="badge bg-label-secondary reference-link-badge">P2</a>
-							</div>
-						</td>
-						<td>
-							<div class="d-flex flex-wrap gap-1 justify-content-center">
-								<a href="@certificate.DetailUrl" class="btn btn-sm btn-icon btn-outline-info" title="รายละเอียดข้อมูล"
-									 data-bs-toggle="tooltip" data-bs-placement="top" aria-label="รายละเอียดข้อมูล">
-									<i class="ri ri-eye-line text-info"></i>
-								</a>
-
-									@* <a href="@certificate.DetailUrl" class="btn btn-sm btn-icon btn-outline-primary" title="ดาวน์โหลดเอกสาร"
-										 data-bs-toggle="tooltip" data-bs-placement="top" aria-label="ดาวน์โหลดเอกสาร">
-										<i class="ri ri-download-line text-primary"></i>
-									</a> *@
-								
-
-								
-
-									<button type="button" class="btn btn-sm btn-icon btn-outline-warning" title="แก้ไขคำขอ" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="แก้ไขคำขอ">
-										<i class="ri ri-pencil-line text-warning"></i>
-									</button>
-
-								@* @if (certificate.AllowPrint)
-								{
-									<button type="button" class="btn btn-sm btn-icon btn-outline-success" title="ส่งคำขอ"
-													data-bs-toggle="tooltip" data-bs-placement="top" aria-label="ส่งคำขอ">
-										<i class="ri ri-send-plane-line text-success"></i>
-									</button>
-								} *@
-
-									<button type="button" class="btn btn-sm btn-icon btn-outline-danger" title="ลบคำขอ"
-													data-bs-toggle="tooltip" data-bs-placement="top" aria-label="ลบคำขอ">
-										<i class="ri ri-delete-bin-line text-danger"></i>
-									</button>
-
-									<button type="button" class="btn btn-sm btn-icon btn-outline-secondary" title="บันทึกเป็นคำขอใหม่" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="บันทึกเป็นคำขอใหม่">
-										<i class="ri ri-close-line text-secondary"></i>
-									</button>
-
-							</div>
-						</td>
-					</tr>
-				}
-				<tr id="selfCertificateTableEmpty" class="d-none">
-					<td colspan="11" class="text-center text-muted py-4">ไม่พบข้อมูลตามเงื่อนไขที่ค้นหา</td>
-				</tr>
-			</tbody>
-		</table>
-	</div>
-</div>

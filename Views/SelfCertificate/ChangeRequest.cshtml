@@ -1,0 +1,187 @@
+@model AspnetCoreMvcFull.Models.SelfCertificateChangeViewModel
+
+@{
+  ViewData["Title"] = Model.Title;
+  var certificate = Model.Certificate;
+  var isReturn = Model.Mode == "return";
+  var isCancel = Model.Mode == "cancel";
+}
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+  <div>
+    <h4 class="mb-1">@Model.Title</h4>
+    <p class="text-muted mb-0">@Model.Description</p>
+  </div>
+  <a class="btn btn-outline-secondary" asp-controller="SelfCertificate" asp-action="Index">
+    <i class="ri ri-arrow-left-line me-1"></i>กลับรายการ
+  </a>
+</div>
+
+<div class="row g-4">
+  <div class="col-xl-5">
+    <div class="card h-100">
+      <div class="card-header">
+        <h5 class="mb-0">หนังสือรับรองต้นทาง</h5>
+      </div>
+      <div class="card-body">
+        <dl class="row small mb-0">
+          <dt class="col-5 text-muted">เลขคำขอ</dt>
+          <dd class="col-7 fw-semibold">@certificate.RequestNo</dd>
+          <dt class="col-5 text-muted">เลขหนังสือ</dt>
+          <dd class="col-7">@certificate.CertificateNo</dd>
+          <dt class="col-5 text-muted">ประเภท</dt>
+          <dd class="col-7">@certificate.SourceTypeName</dd>
+          <dt class="col-5 text-muted">สินค้า</dt>
+          <dd class="col-7">@certificate.ProductName</dd>
+          <dt class="col-5 text-muted">ประเทศ</dt>
+          <dd class="col-7">@certificate.DestinationCountry</dd>
+          <dt class="col-5 text-muted">น้ำหนักสุทธิ</dt>
+          <dd class="col-7">@certificate.NetWeightKg.ToString("N3") กก.</dd>
+          <dt class="col-5 text-muted">สถานะ</dt>
+          <dd class="col-7"><span class="badge bg-label-@certificate.StatusTone">@certificate.StatusText</span></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-7">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-1">รายละเอียดคำขอ</h5>
+        <p class="text-muted small mb-0">แบบฟอร์มนี้เป็น mockup สำหรับสาธิต workflow ยังไม่บันทึกฐานข้อมูลจริง</p>
+      </div>
+      <div class="card-body">
+        <form method="post" asp-controller="SelfCertificate" asp-action="SubmitChange">
+          @Html.AntiForgeryToken()
+          <input type="hidden" name="mode" value="@Model.Mode" />
+          <input type="hidden" name="requestNo" value="@certificate.RequestNo" />
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">ประเภทคำขอ</label>
+              <input class="form-control" value="@Model.Title" readonly />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">เลขที่หนังสือรับรองเดิม</label>
+              <input class="form-control" value="@certificate.CertificateNo" readonly />
+            </div>
+
+            @if (isReturn)
+            {
+              <div class="col-md-6">
+                <label class="form-label">น้ำหนักที่ขอคืน</label>
+                <div class="input-group">
+                  <input class="form-control text-end" value="2,500.000" />
+                  <span class="input-group-text">KGM</span>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">รูปแบบการคืน</label>
+                <select class="form-select">
+                  <option>คืนบางส่วน</option>
+                  <option>คืนทั้งหมด</option>
+                </select>
+              </div>
+            }
+            else if (isCancel)
+            {
+              <div class="col-md-6">
+                <label class="form-label">ผลกระทบน้ำหนัก</label>
+                <input class="form-control" value="คืนยอดกลับเอกสารอ้างอิงหลังอนุมัติยกเลิก" readonly />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">สถานะหลังอนุมัติ</label>
+                <input class="form-control" value="หนังสือรับรองยกเลิก" readonly />
+              </div>
+            }
+            else
+            {
+              <div class="col-md-6">
+                <label class="form-label">ส่วนที่ต้องการแก้ไข</label>
+                <select class="form-select">
+                  <option>รายละเอียดการแจ้งความประสงค์</option>
+                  <option>รายละเอียดหนังสือรับรอง</option>
+                  <option>รายการข้อมูลการผลิต</option>
+                  <option>หลักฐานประกอบ</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">ประเภทการเปลี่ยนแปลง</label>
+                <input class="form-control" value="Paperless Amendment" readonly />
+              </div>
+            }
+
+            <div class="col-12">
+              <label class="form-label">เหตุผล</label>
+              <textarea class="form-control" rows="4">@(isReturn ? "สินค้าส่งคืนบางส่วน จึงขอคืนยอดน้ำหนักกลับไปยังเอกสารอ้างอิงเดิม" : isCancel ? "ยกเลิกการส่งออก จึงขอยกเลิกหนังสือรับรองและคืนสถานะน้ำหนัก" : "แก้ไขข้อมูลประกอบหนังสือรับรองให้ตรงกับเอกสารส่งออกล่าสุด")</textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label">แนบหลักฐานประกอบ</label>
+              <input type="file" class="form-control" />
+              <div class="form-text">รองรับ PDF, JPG, PNG, DOCX ในโหมด prototype</div>
+            </div>
+            <div class="col-12 d-flex flex-wrap justify-content-end gap-2">
+              <a class="btn btn-outline-info" asp-controller="SelfCertificate" asp-action="RequestMonitor" asp-route-requestNo="@certificate.RequestNo">
+                <i class="ri ri-route-line me-1"></i>ติดตามหนังสือเดิม
+              </a>
+              <button type="submit" class="btn btn-primary">
+                <i class="ri ri-send-plane-line me-1"></i>ยื่นคำขอ
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+@if (isReturn)
+{
+  <div class="card mt-4">
+    <div class="card-header">
+      <h5 class="mb-1">รายการน้ำหนักที่เกี่ยวข้อง</h5>
+      <p class="text-muted small mb-0">รองรับกรณีหนึ่งคำขอมีหลายใบรับรองหรือหลายรุ่น RMBS2/RMBS1/P2/P1</p>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-bordered mb-0 small">
+        <thead class="table-light text-center">
+          <tr>
+            <th>แหล่งข้อมูล</th>
+            <th>เลขที่อ้างอิง</th>
+            <th class="text-end">ก่อนตัด</th>
+            <th class="text-end">ตัดไปแล้ว</th>
+            <th class="text-end">ขอคืน</th>
+            <th>หมายเหตุ</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (Model.WeightCuts.Any())
+          {
+            @foreach (var cut in Model.WeightCuts)
+            {
+              <tr>
+                <td>@cut.ReferenceType</td>
+                <td class="fw-semibold">@cut.ReferenceNo</td>
+                <td class="text-end">@cut.BeforeKg.ToString("N3")</td>
+                <td class="text-end">@cut.CutKg.ToString("N3")</td>
+                <td class="text-end text-success">2,500.000</td>
+                <td>คืนบางส่วนจากสินค้าส่งคืน</td>
+              </tr>
+            }
+          }
+          else
+          {
+            <tr>
+              <td>RMBS1/IMD/P1/P2</td>
+              <td class="fw-semibold">MOCK-REF-RETURN</td>
+              <td class="text-end">@certificate.RawMaterialWeightKg.ToString("N3")</td>
+              <td class="text-end">@certificate.NetWeightKg.ToString("N3")</td>
+              <td class="text-end text-success">2,500.000</td>
+              <td>ตัวอย่างข้อมูลก่อนอนุมัติหนังสือ</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}

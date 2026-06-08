@@ -1,0 +1,182 @@
+@model AspnetCoreMvcFull.Models.SelfCertificateMonitorViewModel
+
+@{
+  ViewData["Title"] = "ติดตามสถานะคำขอ Self Certificate";
+  var request = Model.Request;
+}
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+  <div>
+    <h4 class="mb-1">ติดตามสถานะคำขอหนังสือรับรอง</h4>
+    <p class="text-muted mb-0">@request.RequestNo - @request.SourceTypeName</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-outline-secondary" asp-controller="SelfCertificate" asp-action="Index">
+      <i class="ri ri-arrow-left-line me-1"></i>กลับรายการ
+    </a>
+    <a class="btn btn-outline-info" asp-controller="SelfCertificate" asp-action="OfficerReview" asp-route-requestNo="@request.RequestNo">
+      <i class="ri ri-user-search-line me-1"></i>เปิดหน้าตรวจของเจ้าหน้าที่
+    </a>
+    <a class="btn btn-success" target="_blank" asp-controller="SelfCertificate" asp-action="PreviewPdf" asp-route-requestNo="@request.RequestNo">
+      <i class="ri ri-file-pdf-2-line me-1"></i>Preview PDF/A-3
+    </a>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-xl-4">
+    <div class="card h-100">
+      <div class="card-header">
+        <h5 class="mb-0">สรุปคำขอ</h5>
+      </div>
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <span class="text-muted">สถานะ</span>
+          <span class="badge bg-label-@request.StatusTone">@request.StatusText</span>
+        </div>
+        <dl class="row small mb-0">
+          <dt class="col-5 text-muted">เลขคำขอ</dt>
+          <dd class="col-7 fw-semibold">@request.RequestNo</dd>
+          <dt class="col-5 text-muted">เลขรับคำขอ</dt>
+          <dd class="col-7">@request.ReceiveNo</dd>
+          <dt class="col-5 text-muted">เลขหนังสือ</dt>
+          <dd class="col-7">@request.CertificateNo</dd>
+          <dt class="col-5 text-muted">ผู้ส่งออก</dt>
+          <dd class="col-7">@request.Exporter</dd>
+          <dt class="col-5 text-muted">สินค้า</dt>
+          <dd class="col-7">@request.ProductName</dd>
+          <dt class="col-5 text-muted">ประเทศ</dt>
+          <dd class="col-7">@request.DestinationCountry</dd>
+          <dt class="col-5 text-muted">น้ำหนักสุทธิ</dt>
+          <dd class="col-7">@request.NetWeightKg.ToString("N3") กก.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-8">
+    <div class="card h-100">
+      <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div>
+          <h5 class="mb-1">ประวัติการดำเนินการ</h5>
+          <p class="text-muted small mb-0">แสดง audit trail ตั้งแต่ร่างคำขอจนถึงอนุมัติ/ออกหนังสือ</p>
+        </div>
+        <button type="button" class="btn btn-outline-success btn-sm" onclick="alert('Export ประวัติคำขอเป็น Excel (โหมดจำลอง)')">
+          <i class="ri ri-file-excel-2-line me-1"></i>Export
+        </button>
+      </div>
+      <div class="card-body">
+        @foreach (var item in Model.Timeline)
+        {
+          <div class="d-flex gap-3 pb-3 mb-3 border-bottom">
+            <span class="badge bg-label-@item.Tone rounded-circle p-2 flex-shrink-0">
+              <i class="ri @item.Icon"></i>
+            </span>
+            <div class="flex-grow-1">
+              <div class="d-flex flex-wrap justify-content-between gap-2">
+                <div class="fw-semibold">@item.Title</div>
+                <small class="text-muted">@item.Time</small>
+              </div>
+              <div class="text-muted small">@item.Description</div>
+              <div class="small mt-1">ผู้ดำเนินการ: @item.Actor</div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <div>
+      <h5 class="mb-1">ตรวจสอบการเชื่อมโยงข้อมูล</h5>
+      <p class="text-muted small mb-0">RMBS1/IMD/P1/P2, มาตรการประเทศคู่ค้า, มาตรการสุขอนามัย และผลตรวจ</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <button type="button" class="btn btn-outline-info btn-sm" onclick="alert('ตรวจลิงก์ข้อมูลครบถ้วน (โหมดจำลอง)')">
+        <i class="ri ri-links-line me-1"></i>ตรวจลิงก์
+      </button>
+      <button type="button" class="btn btn-outline-success btn-sm" onclick="alert('Export RMBS2/P2 RMBS1/P1 IMD เป็น Excel (โหมดจำลอง)')">
+        <i class="ri ri-file-excel-2-line me-1"></i>Export RMBS/IMD
+      </button>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-bordered mb-0 small">
+      <thead class="table-light text-center">
+        <tr>
+          <th>แหล่งอ้างอิง</th>
+          <th>เลขที่อ้างอิง</th>
+          <th>รุ่นส่งออก</th>
+          <th>มาตรการประเทศคู่ค้า</th>
+          <th>มาตรการสุขอนามัย</th>
+          <th>ผลตรวจ</th>
+        </tr>
+      </thead>
+      <tbody>
+        @foreach (var link in Model.LinkChecks)
+        {
+          <tr>
+            <td>@link.ReferenceType</td>
+            <td class="fw-semibold">@link.ReferenceNo</td>
+            <td>@link.ExportLot</td>
+            <td>@link.TradeMeasure</td>
+            <td>@link.SanitaryMeasure</td>
+            <td class="text-center"><span class="badge bg-label-@link.ResultTone">@link.ResultText</span></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <div>
+      <h5 class="mb-1">ข้อมูลการตัดน้ำหนักเมื่ออนุมัติ</h5>
+      <p class="text-muted small mb-0">ระบบต้องตัดน้ำหนักจาก RMBS1 หรือ IMD หรือเอกสารต้นทางที่เกี่ยวข้อง และนำออก Excel ได้</p>
+    </div>
+    <a class="btn btn-outline-secondary btn-sm" asp-controller="SelfCertificate" asp-action="ReturnWeight" asp-route-requestNo="@request.RequestNo">
+      <i class="ri ri-refund-2-line me-1"></i>ขอคืนน้ำหนัก
+    </a>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-bordered mb-0 small">
+      <thead class="table-light text-center">
+        <tr>
+          <th>แหล่งข้อมูล</th>
+          <th>เลขที่อ้างอิง</th>
+          <th class="text-end">ก่อนตัด</th>
+          <th class="text-end">น้ำหนักที่ตัด</th>
+          <th class="text-end">คงเหลือ</th>
+          <th>เวลาตัด</th>
+          <th>สถานะ</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (Model.WeightCuts.Any())
+        {
+          @foreach (var cut in Model.WeightCuts)
+          {
+            <tr>
+              <td>@cut.ReferenceType</td>
+              <td class="fw-semibold">@cut.ReferenceNo</td>
+              <td class="text-end">@cut.BeforeKg.ToString("N3")</td>
+              <td class="text-end text-danger">@cut.CutKg.ToString("N3")</td>
+              <td class="text-end text-success">@cut.RemainingKg.ToString("N3")</td>
+              <td>@cut.CutAt</td>
+              <td><span class="badge bg-label-success">@cut.StatusText</span></td>
+            </tr>
+          }
+        }
+        else
+        {
+          <tr>
+            <td colspan="7" class="text-center text-muted py-4">ยังไม่มีการตัดน้ำหนัก เพราะคำขอยังไม่อนุมัติ</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
